@@ -75,15 +75,13 @@ const PRICING: PricingItem[] = [
 ];
 
 export default function Commissions() {
-  let inheritedFeatures: string[] = [];
-
   return (
-    <section className="px-8 py-24 bg-[#f8f8f6] relative overflow-hidden" id="commissions">
+    <section className="relative overflow-hidden bg-paper-alt px-5 py-20 md:px-8 md:py-28" id="commissions">
 
       {/* Background decoration */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -top-40 -right-40 w-[500px] h-[500px] rounded-full bg-blue-50 opacity-60 blur-3xl" />
-        <div className="absolute -bottom-32 -left-32 w-[400px] h-[400px] rounded-full bg-indigo-50 opacity-50 blur-3xl" />
+        <div className="absolute -top-40 -right-40 w-[500px] h-[500px] rounded-full bg-gray-100 opacity-60 blur-3xl" />
+        <div className="absolute -bottom-32 -left-32 w-[400px] h-[400px] rounded-full bg-gray-200 opacity-50 blur-3xl" />
       </div>
 
       <div className="relative container mx-auto">
@@ -96,7 +94,7 @@ export default function Commissions() {
           transition={{ duration: 0.5, delay: 0.3 }}
         >
           <div className="mb-16 text-center">
-            <span className="inline-block text-[11px] font-semibold tracking-[0.2em] uppercase text-blue-600 bg-blue-50 px-4 py-1.5 rounded-full border border-blue-100 mb-4">
+            <span className="inline-block text-[11px] font-semibold tracking-[0.2em] uppercase text-gray-900 bg-gray-100 px-4 py-1.5 rounded-full border border-gray-200 mb-4">
               Commissions
             </span>
             <h2 className="text-4xl md:text-5xl font-bold text-gray-900 tracking-tight mb-3">
@@ -107,7 +105,7 @@ export default function Commissions() {
             </p>
             <div className="flex items-center justify-center gap-2 mt-5">
               <div className="w-10 h-0.5 bg-gray-300 rounded-full" />
-              <div className="w-2 h-2 rounded-full bg-blue-500" />
+              <div className="w-2 h-2 rounded-full bg-gray-900" />
               <div className="w-10 h-0.5 bg-gray-300 rounded-full" />
             </div>
           </div>
@@ -116,8 +114,11 @@ export default function Commissions() {
         {/* ── Pricing Cards ── */}
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4 items-stretch">
           {PRICING.map((price, index) => {
-            inheritedFeatures = [...inheritedFeatures, ...(price.features || [])];
-            const fullFeatures = Array.from(new Set(inheritedFeatures));
+            const fullFeatures = Array.from(
+              new Set(
+                PRICING.slice(0, index + 1).flatMap((item) => item.features),
+              ),
+            );
 
             return (
               <motion.div
@@ -132,7 +133,7 @@ export default function Commissions() {
                   className={`relative flex flex-col w-full rounded-2xl overflow-hidden transition-all duration-300
                     ${price.mostPopular
                       ? "shadow-2xl shadow-gray-900/20 ring-2 ring-gray-900 scale-[1.03]"
-                      : "bg-white border border-gray-100 shadow-sm hover:shadow-lg hover:-translate-y-1"
+                      : "bg-surface border border-gray-100 shadow-sm hover:shadow-lg hover:-translate-y-1"
                     }`}
                 >
                   {/* Card Header */}
@@ -144,7 +145,7 @@ export default function Commissions() {
                     }`}
                   >
                     {price.mostPopular && (
-                      <span className="inline-block text-[10px] font-extrabold tracking-[0.18em] uppercase bg-white text-gray-900 px-3 py-1 rounded-full mb-3 shadow-sm">
+                      <span className="inline-block text-[10px] font-extrabold tracking-[0.18em] uppercase bg-surface text-gray-900 px-3 py-1 rounded-full mb-3 shadow-sm">
                         Most Popular
                       </span>
                     )}
@@ -160,7 +161,7 @@ export default function Commissions() {
                   </div>
 
                   {/* Features */}
-                  <div className="flex-grow bg-white px-5 py-6 space-y-2">
+                  <div className="flex-grow bg-surface px-5 py-6 space-y-2">
                     {FUNCTIONAL_FEATURES.map((feature, i) => {
                       const included = fullFeatures.includes(feature);
                       return (
@@ -172,7 +173,7 @@ export default function Commissions() {
                         >
                           <span className={`mt-[2px] flex-shrink-0 w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold
                             ${included
-                              ? "bg-emerald-100 text-emerald-600"
+                              ? "bg-gray-200 text-gray-700"
                               : "bg-gray-100 text-gray-300"
                             }`}
                           >
@@ -205,7 +206,7 @@ export default function Commissions() {
                         >
                           <span className={`mt-[2px] flex-shrink-0 w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold
                             ${included
-                              ? "bg-emerald-100 text-emerald-600"
+                              ? "bg-gray-200 text-gray-700"
                               : "bg-gray-100 text-gray-300"
                             }`}
                           >
@@ -220,7 +221,7 @@ export default function Commissions() {
                   </div>
 
                   {/* CTA */}
-                  <div className="bg-white px-5 pb-6 pt-2">
+                  <div className="bg-surface px-5 pb-6 pt-2">
                     <a
                       href="https://www.facebook.com/jem.cdyn3"
                       target="_blank"
@@ -247,7 +248,7 @@ export default function Commissions() {
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.5, delay: 0.5 }}
         >
-          <div className="mt-16 mx-auto max-w-2xl text-center bg-white border border-gray-100 rounded-2xl shadow-sm px-10 py-10">
+          <div className="mt-16 mx-auto max-w-2xl text-center bg-surface border border-gray-100 rounded-2xl shadow-sm px-10 py-10">
             <div className="w-10 h-10 rounded-2xl bg-gray-900 flex items-center justify-center mx-auto mb-4">
               <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M7.5 8.25h9m-9 3H12m-9.75 1.51c0 1.6 1.123 2.994 2.707 3.227 1.129.166 2.27.293 3.423.379.35.026.67.21.865.501L12 21l2.755-4.133a1.14 1.14 0 0 1 .865-.501 48.172 48.172 0 0 0 3.423-.379c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0 0 12 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018Z" />

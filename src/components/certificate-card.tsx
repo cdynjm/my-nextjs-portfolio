@@ -17,7 +17,7 @@ export function CertificateCard({ img, title, desc, site, isActive = true }: Cer
       href={site}
       target="_blank"
       rel="noopener noreferrer"
-      className={`group relative flex flex-col h-full w-full bg-white border border-gray-100 rounded-2xl overflow-hidden
+      className={`group relative flex flex-col h-full w-full bg-surface border border-gray-100 rounded-2xl overflow-hidden
                  shadow-sm transition-all duration-500 ease-out
                  ${isActive
                    ? "shadow-xl scale-100 opacity-100"
@@ -36,7 +36,7 @@ export function CertificateCard({ img, title, desc, site, isActive = true }: Cer
 
         {isActive && (
           <>
-            <div className="absolute top-3 right-3 bg-white rounded-full p-1.5 shadow-md
+            <div className="absolute top-3 right-3 bg-surface rounded-full p-1.5 shadow-md
                             opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0
                             transition-all duration-300">
               <ArrowUpRightIcon className="w-3.5 h-3.5 text-gray-800" />
@@ -56,7 +56,7 @@ export function CertificateCard({ img, title, desc, site, isActive = true }: Cer
           {title}
         </h3>
 
-        <div className={`h-0.5 bg-blue-500 rounded-full transition-all duration-300 ${isActive ? "w-8" : "w-5"}`} />
+        <div className={`h-0.5 bg-gray-900 rounded-full transition-all duration-300 ${isActive ? "w-8" : "w-5"}`} />
 
         {isActive && (
           <p className="text-[12px] leading-relaxed text-gray-500 flex-grow">
@@ -67,8 +67,8 @@ export function CertificateCard({ img, title, desc, site, isActive = true }: Cer
 
       {isActive && (
         <div className="px-5 pb-5">
-          <div className="flex items-center gap-1.5 text-[11px] font-semibold text-blue-600
-                          group-hover:text-blue-700 transition-colors tracking-wide uppercase">
+          <div className="flex items-center gap-1.5 text-[11px] font-semibold text-gray-900
+                          group-hover:text-gray-950 transition-colors tracking-wide uppercase">
             <span>View Certificate</span>
             <ArrowUpRightIcon className="w-3 h-3 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </div>

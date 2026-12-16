@@ -8,35 +8,40 @@ interface ProjectCardProps {
   title: string;
   desc: string;
   tech: string[];
-  site: string;
+  site?: string;
   isActive?: boolean;
 }
 
 export function ProjectCard({ img, title, desc, tech, site, isActive = true }: ProjectCardProps) {
-  return (
-    <a
-      href={site}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={`group relative flex flex-col h-full w-full bg-white border border-gray-100 rounded-2xl overflow-hidden
+  const cardClassName = `group project-card-group relative flex flex-col h-full w-full bg-surface border border-gray-100 rounded-2xl overflow-hidden
                  shadow-sm transition-all duration-500 ease-out
                  ${isActive
                    ? "shadow-xl scale-100 opacity-100"
-                   : "shadow-sm scale-[0.88] opacity-40 hover:opacity-70"
-                 }`}
-    >
-      <div className={`relative overflow-hidden bg-gray-50 transition-all duration-500 ${isActive ? "h-64 md:h-80" : "h-48 md:h-56"}`}>
-        <Image
-          src={img}
-          alt={title}
-          width={1200}
-          height={1200}
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                   : "shadow-sm scale-[0.92] opacity-65 hover:opacity-90"
+                 }`;
 
-        {isActive && (
-          <div className="absolute top-3 right-3 bg-white rounded-full p-1.5 shadow-md
+  const cardContent = (
+    <>
+      <div className={`project-mockup-stage relative flex items-center justify-center overflow-hidden bg-gray-50 transition-all duration-500 ${isActive ? "h-64 md:h-80" : "h-48 md:h-56"}`}>
+        <div className="project-mockup-frame flex h-[86%] w-[92%] flex-col overflow-hidden rounded-xl border border-gray-200 bg-surface shadow-lg">
+          <div aria-hidden="true" className="flex h-6 shrink-0 items-center gap-1.5 border-b border-gray-200 bg-gray-100 px-3">
+            <span className="h-1.5 w-1.5 rounded-full bg-gray-300" />
+            <span className="h-1.5 w-1.5 rounded-full bg-gray-300" />
+            <span className="h-1.5 w-1.5 rounded-full bg-gray-300" />
+          </div>
+          <div className="relative min-h-0 flex-1 bg-surface">
+            <Image
+              src={img}
+              alt={`${title} project screenshot`}
+              fill
+              sizes="(max-width: 768px) 90vw, 760px"
+              className="object-contain p-1"
+            />
+          </div>
+        </div>
+
+        {isActive && site && (
+          <div className="absolute top-3 right-3 bg-surface rounded-full p-1.5 shadow-md
                           opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0
                           transition-all duration-300">
             <ArrowUpRightIcon className="w-4 h-4 text-gray-800" />
@@ -49,7 +54,7 @@ export function ProjectCard({ img, title, desc, tech, site, isActive = true }: P
           {title}
         </h3>
 
-        <div className={`h-0.5 bg-blue-500 rounded-full transition-all duration-300 ${isActive ? "w-10 group-hover:w-14" : "w-6"}`} />
+        <div className={`h-0.5 bg-gray-900 rounded-full transition-all duration-300 ${isActive ? "w-10 group-hover:w-14" : "w-6"}`} />
 
         {isActive && (
           <p className="text-[13px] leading-relaxed text-gray-500 flex-grow">
@@ -72,15 +77,25 @@ export function ProjectCard({ img, title, desc, tech, site, isActive = true }: P
         )}
       </div>
 
-      {isActive && (
+        {isActive && site && (
         <div className="px-6 pb-6">
-          <div className="flex items-center gap-1.5 text-[12px] font-semibold text-blue-600
-                          group-hover:text-blue-700 transition-colors tracking-wide uppercase">
+          <div className="flex items-center gap-1.5 text-[12px] font-semibold text-gray-900
+                          group-hover:text-gray-950 transition-colors tracking-wide uppercase">
             <span>View Live Site</span>
             <ArrowUpRightIcon className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </div>
         </div>
       )}
+    </>
+  );
+
+  if (!site) {
+    return <article className={cardClassName}>{cardContent}</article>;
+  }
+
+  return (
+    <a href={site} target="_blank" rel="noopener noreferrer" className={`${cardClassName} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-500 focus-visible:ring-offset-4`}>
+      {cardContent}
     </a>
   );
 }

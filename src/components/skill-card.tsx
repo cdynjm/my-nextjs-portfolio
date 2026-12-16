@@ -9,10 +9,10 @@ interface SkillCardProps {
 export function SkillCard({ icon: Icon, title, children }: SkillCardProps) {
   return (
     <div className="group flex flex-col items-center text-center p-8 border-b border-r border-gray-100
-                    hover:bg-blue-50/50 transition-colors duration-300 last:border-b-0">
+                    hover:bg-gray-100/50 transition-colors duration-300 last:border-b-0">
       {/* Icon */}
-      <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl
-                      bg-gray-900 group-hover:bg-blue-600 transition-colors duration-300 shadow-sm">
+      <div className="skill-card-icon mb-4 flex h-12 w-12 items-center justify-center rounded-2xl
+                      bg-gray-900 group-hover:bg-gray-900 transition-colors duration-300 shadow-sm">
         <Icon className="h-5 w-5 text-white" strokeWidth={1.5} />
       </div>
 

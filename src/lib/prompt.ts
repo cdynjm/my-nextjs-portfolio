@@ -40,8 +40,9 @@ SLGOVHUB - Landing page with AI Agent and list of all portals, developed for the
 PROMOTORS - A comprehensive system for managing and monitoring equipment, fuel, oil and other inventory, developed for the Province of Southern Leyte. Built with TypeScript, NextJS, ReactJS, Tanstack Query, Prisma, tRPC, NextAuthJS, MySQL
 BUDGETRACK - A comprehensive system for managing and monitoring budget allocations and expenditures, developed for the Province of Southern Leyte. Built with TypeScript, NextJS, ReactJS, Tanstack Query, Prisma, tRPC, NextAuthJS, MySQL, Google Cloud API
 DOTA | DTS (Document Tracking Assistant) - A comprehensive system for tracking documents and transactions using QR Code, developed for the Province of Southern Leyte. Built with JavaScript, Laravel, Livewire, MySQL, Chatify, NextJS, ReactJS
-DATES - A comprehensive system for DTR availability monitoring, developed for the Province of Southern Leyte. Built with TypeScript, NextJS, ReactJS, Tanstack Query, Prisma, tRPC, NextAuthJS, MySQL
-BiziBee - A cloud-based Business Inventory & Sales Management System designed to help businesses simplify daily operations through smart sales tracking, inventory management, customer records, and insightful reports. Built with TypeScript, NextJS, ReactJS, Tanstack Query, Prisma, tRPC, NextAuthJS, MySQL, Oracle CI
+ALMA (Automated Leave Management Assistant) - A leave management system for the Province of Southern Leyte. Built with TypeScript, NextJS, ReactJS, Tanstack Query, Prisma, tRPC, NextAuthJS, MySQL, Google Cloud API
+AIWMS (AI Virtual Workforce Management System) - An AI agents virtual office for connected assistants and workflows. Built with Next.js 15, App Router, React 19, TypeScript 5, Tailwind CSS 4, Lucide, Phaser 3, MySQL 8, Prisma ORM 6, Auth.js v5, Node.js worker, PWA, C# Windows Forms, PowerShell, .NET Framework, Node.js 20+, Docker, Node.js 22
+StockPilot - A SaaS platform for business inventory. Built with Laravel 13, TypeScript, ReactJS, InertiaJS, MySQL, Oracle CI
 SOLEPGEA - A comprehensive system for managing and monitoring contributions & loans of employees, developed for the Province of Southern Leyte. Built with TypeScript, Laravel, InertiaJS, ReactJS, MySQL, TailwindCSS, Shadcn UI
 
 Education:

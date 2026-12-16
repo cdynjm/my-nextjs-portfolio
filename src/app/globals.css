@@ -1,3 +1,229 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@import "@fontsource-variable/manrope";
+
+:root {
+  color-scheme: light;
+  --paper: #f5f4ef;
+  --paper-soft: #fbfaf7;
+  --paper-alt: #efeee8;
+  --surface: #ffffff;
+  --ink: #111111;
+  --color-gray-50: #f9fafb;
+  --color-gray-100: #f3f4f6;
+  --color-gray-200: #e5e7eb;
+  --color-gray-300: #d1d5db;
+  --color-gray-400: #9ca3af;
+  --color-gray-500: #6b7280;
+  --color-gray-600: #4b5563;
+  --color-gray-700: #374151;
+  --color-gray-800: #1f2937;
+  --color-gray-900: #111827;
+  --color-gray-950: #030712;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-soft: var(--paper-soft);
+  --color-paper-alt: var(--paper-alt);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+}
+
+.dark {
+  color-scheme: dark;
+  --paper: #101010;
+  --paper-soft: #151515;
+  --paper-alt: #1b1b1b;
+  --surface: #191919;
+  --ink: #f5f5f5;
+  --color-gray-50: #151515;
+  --color-gray-100: #1c1c1c;
+  --color-gray-200: #292929;
+  --color-gray-300: #3a3a3a;
+  --color-gray-400: #999999;
+  --color-gray-500: #aaaaaa;
+  --color-gray-600: #c3c3c3;
+  --color-gray-700: #dddddd;
+  --color-gray-800: #eeeeee;
+  --color-gray-900: #f4f4f4;
+  --color-gray-950: #fafafa;
+}
+
+.dark body {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.dark .skill-card-icon svg {
+  color: #111111;
+}
+
+.dark .bg-gray-950.text-white,
+.dark .bg-gray-900.text-white {
+  color: #ffffff;
+  background-color: #090909;
+}
+
+.dark .bg-gray-950.text-white:hover,
+.dark .bg-gray-900.text-white:hover {
+  background-color: #252525;
+}
+
+.dark .hover\:bg-gray-900:hover {
+  color: #111111;
+  background-color: #e5e5e5;
+}
+
+.dark .bg-ink {
+  color: #ffffff;
+  background-color: #080808;
+}
+
+.dark .bg-gray-950 .text-gray-300 {
+  color: #d4d4d4;
+}
+
+.dark .bg-gray-950 .text-gray-400 {
+  color: #a3a3a3;
+}
+
+.project-mockup-stage {
+  perspective: 1200px;
+  background-image: radial-gradient(ellipse at center, var(--surface) 0%, var(--color-gray-100) 100%);
+}
+
+.project-mockup-frame {
+  transform: perspective(1200px) rotateX(1.5deg) rotateY(-2.25deg);
+  transform-origin: center;
+  transition: transform 600ms cubic-bezier(0.2, 0.75, 0.25, 1), box-shadow 600ms ease;
+  will-change: transform;
+}
+
+.project-card-group:hover .project-mockup-frame,
+.project-card-group:focus-visible .project-mockup-frame {
+  transform: perspective(1200px) rotateX(0deg) rotateY(0deg) translateY(-2px);
+  box-shadow: 0 20px 36px -24px rgb(0 0 0 / 55%);
+}
+
+.dark .project-mockup-stage {
+  background-image: radial-gradient(ellipse at center, #242424 0%, #121212 100%);
+}
+
+.dark .project-mockup-frame {
+  border-color: #383838;
+  box-shadow: 0 18px 35px -25px rgb(0 0 0 / 90%);
+}
+
+.dark .project-mockup-frame > div:first-child {
+  background: #202020;
+}
+
+.github-calendar-viewport {
+  scrollbar-width: thin;
+  scrollbar-color: #a3a3a3 transparent;
+}
+
+.github-calendar-viewport::-webkit-scrollbar {
+  height: 8px;
+}
+
+.github-calendar-viewport::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.github-calendar-viewport::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: #a3a3a3;
+  background-clip: padding-box;
+}
+
+.dark .github-calendar-viewport {
+  scrollbar-color: #737373 transparent;
+}
+
+.dark .github-calendar-viewport::-webkit-scrollbar-thumb {
+  background: #737373;
+  background-clip: padding-box;
+}
+
+.github-contribution-calendar .react-activity-calendar__scroll-container {
+  max-width: none !important;
+  overflow: visible !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-mockup-frame {
+    transform: none;
+    will-change: auto;
+  }
+}
+
+@media (max-width: 767px) {
+  html,
+  body,
+  * {
+    -ms-overflow-style: none !important;
+    scrollbar-width: none !important;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar,
+  *::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+  }
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    min-height: 100vh;
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Manrope Variable", Manrope, ui-sans-serif, system-ui, sans-serif;
+    font-optical-sizing: auto;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: #d4d4d4;
+    color: #111111;
+  }
+
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -17,37 +17,37 @@ const SKILLS = [
     icon: RectangleGroupIcon,
     title: "Frontend Development",
     children:
-      "I specialize in building responsive and modern user interfaces using technologies like TailwindCSS, Shadcn UI, JavaScript, TypeScript, React.js, Vue.js, Inertia.js, and Next.js.",
+      "I build responsive interfaces with Next.js 15 App Router, React 19, TypeScript 5, Tailwind CSS 4, Inertia.js, Vue, Shadcn UI, Lucide, and Phaser 3 for interactive scenes.",
   },
   {
     icon: ServerIcon,
     title: "Backend Development",
     children:
-      "My backend expertise includes working with HonoJS, PHP 8, Laravel, Livewire.js, and LighthousePHP. I also use Python for machine learning and AI. I build scalable and maintainable backends that power seamless frontend experiences.",
+      "I build application backends with Laravel 13, Livewire, PHP, and Node.js workers, connecting web apps to APIs and background integrations.",
   },
   {
     icon: WrenchIcon,
     title: "Tools and Workflow",
     children:
-      "I use modern tools like Git, GitHub Actions, Vite, Prisma, GraphQL and tRPC to streamline development, manage data efficiently, and automate deployments.",
+      "I use Git, GitHub Actions, Vite, Prisma, GraphQL, tRPC, Docker, and PowerShell for source control, integrations, background work, and packaging.",
   },
   {
     icon: CircleStackIcon,
     title: "Database & Authentication",
     children:
-      "I design and manage robust relational databases using MySQL, PostgreSQL, MongoDB, Prisma and Supabase in Next.js, and Eloquent ORM in Laravel. For authentication, I implement secure login systems using NextAuth.js for Next.js and Laravel Breeze or Sanctum for Laravel.",
+      "I work with MySQL 8 and Prisma ORM 6, and build authentication flows with Auth.js v5 and NextAuth.js.",
   },
   {
     icon: SparklesIcon,
     title: "AI-Assisted Development",
     children:
-      "I use AI tools like Claude to speed up development, debug faster, and write cleaner code, while also integrating AI capabilities such as Claude AI and Groq AI directly into applications when a project calls for intelligent features or automation.",
+      "I use Codex and Antigravity for coding support, and Gemini to explore ideas and solutions. I also build AI agent experiences and connected workflows.",
   },
   {
     icon: CloudIcon,
     title: "CI/CD & Deployment",
     children:
-      "I implement continuous integration and deployment pipelines using GitHub Actions for fast and reliable production delivery.",
+      "I automate delivery with GitHub Actions, package Node.js services with Docker, and build Windows tools with C# Windows Forms, PowerShell, and .NET Framework. I also work with Oracle Cloud Infrastructure.",
   },
 ];
 
@@ -62,8 +62,8 @@ const TECHSTACKS = [
   { image: "laravel-2.png", name: "Laravel" },
   { image: "inertia.svg", name: "Inertia.js" },
   { image: "livewire.webp", name: "Livewire.js" },
-  { image: "tailwind.png?new", name: "TailwindCSS" },
-  { image: "shadcn.png?new", name: "ShadcnUI" },
+  { image: "tailwind.png", name: "TailwindCSS" },
+  { image: "shadcn.png", name: "ShadcnUI" },
   { image: "nextauth.png", name: "NextAuth.js" },
   { image: "react-query.webp", name: "TanStack" },
   { image: "prisma.png", name: "Prisma" },
@@ -73,13 +73,14 @@ const TECHSTACKS = [
   { image: "github actions.png", name: "GH Actions" },
   { image: "doppler.svg", name: "Doppler" },
   { image: "oracle-cloud.webp", name: "Oracle CI" },
-  { image: "claude.webp", name: "Claude AI" },
-  { image: "groq-2.png", name: "Groq AI" },
+  { image: "codex.png", name: "Codex" },
+  { image: "antigravity.png", name: "Antigravity" },
+  { image: "gemini.png", name: "Gemini" },
 ];
 
 export function Skills() {
   return (
-    <section className="px-8 py-24 bg-white" id="skills">
+    <section className="bg-paper-soft px-5 py-20 md:px-8 md:py-28" id="skills">
       {/* ── Section Header ── */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -88,7 +89,7 @@ export function Skills() {
         transition={{ duration: 0.5, delay: 0.3 }}
       >
         <div className="container mx-auto mb-16 text-center">
-          <span className="inline-block text-[11px] font-semibold tracking-[0.2em] uppercase text-blue-600 bg-blue-50 px-4 py-1.5 rounded-full border border-blue-100 mb-4">
+          <span className="inline-block text-[11px] font-semibold tracking-[0.2em] uppercase text-gray-900 bg-gray-100 px-4 py-1.5 rounded-full border border-gray-200 mb-4">
             Expertise
           </span>
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900 tracking-tight mb-3">
@@ -101,7 +102,7 @@ export function Skills() {
           </p>
           <div className="flex items-center justify-center gap-2 mt-5">
             <div className="w-10 h-0.5 bg-gray-300 rounded-full" />
-            <div className="w-2 h-2 rounded-full bg-blue-500" />
+            <div className="w-2 h-2 rounded-full bg-gray-900" />
             <div className="w-10 h-0.5 bg-gray-300 rounded-full" />
           </div>
         </div>
@@ -125,11 +126,11 @@ export function Skills() {
               <div
                 className="group flex flex-col items-center gap-2.5 p-4 rounded-2xl
                               bg-gray-50 border border-gray-100
-                              hover:bg-white hover:border-blue-100 hover:shadow-md
+                              hover:bg-surface hover:border-gray-200 hover:shadow-md
                               transition-all duration-300 cursor-default"
               >
                 <div
-                  className="h-10 w-10 flex items-center justify-center rounded-xl bg-white shadow-sm border border-gray-100
+                  className="h-10 w-10 flex items-center justify-center rounded-xl bg-surface shadow-sm border border-gray-100
                                 group-hover:scale-110 transition-transform duration-300"
                 >
                   <Image

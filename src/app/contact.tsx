@@ -50,12 +50,12 @@ const SOCIALS = [
 
 export default function Contact() {
   return (
-    <section className="px-8 py-24 bg-[#f8f8f6] relative overflow-hidden" id="contact">
+    <section className="relative overflow-hidden bg-paper-alt px-5 py-20 md:px-8 md:py-28" id="contact">
 
       {/* Background decoration */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -top-32 -right-32 w-[400px] h-[400px] rounded-full bg-blue-50 opacity-60 blur-3xl" />
-        <div className="absolute -bottom-24 -left-24 w-[350px] h-[350px] rounded-full bg-indigo-50 opacity-50 blur-3xl" />
+        <div className="absolute -top-32 -right-32 w-[400px] h-[400px] rounded-full bg-gray-100 opacity-60 blur-3xl" />
+        <div className="absolute -bottom-24 -left-24 w-[350px] h-[350px] rounded-full bg-gray-200 opacity-50 blur-3xl" />
       </div>
 
       <div className="relative container mx-auto">
@@ -68,7 +68,7 @@ export default function Contact() {
           transition={{ duration: 0.5, delay: 0.2 }}
         >
           <div className="text-center mb-14">
-            <span className="inline-block text-[11px] font-semibold tracking-[0.2em] uppercase text-blue-600 bg-blue-50 px-4 py-1.5 rounded-full border border-blue-100 mb-4">
+            <span className="inline-block text-[11px] font-semibold tracking-[0.2em] uppercase text-gray-900 bg-gray-100 px-4 py-1.5 rounded-full border border-gray-200 mb-4">
               Contact
             </span>
             <h2 className="text-4xl md:text-5xl font-extrabold text-gray-900 tracking-tight mb-3">
@@ -79,7 +79,7 @@ export default function Contact() {
             </p>
             <div className="flex items-center justify-center gap-2 mt-5">
               <div className="w-10 h-0.5 bg-gray-300 rounded-full" />
-              <div className="w-2 h-2 rounded-full bg-blue-500" />
+              <div className="w-2 h-2 rounded-full bg-gray-900" />
               <div className="w-10 h-0.5 bg-gray-300 rounded-full" />
             </div>
           </div>
@@ -93,7 +93,7 @@ export default function Contact() {
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.5, delay: 0.3 }}
           >
-            <div className="bg-white border border-gray-100 rounded-2xl shadow-sm overflow-hidden">
+            <div className="bg-surface border border-gray-100 rounded-2xl shadow-sm overflow-hidden">
 
               {/* Contact items */}
               <div className="p-7 space-y-4">

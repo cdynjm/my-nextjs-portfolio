@@ -1,6 +1,8 @@
 "use client";
 
 export * from "./navbar";
+export * from "./bottom-navbar";
+export * from "./route-scroll-top";
 export * from "./footer";
 export * from "./layout";
 export * from "./project-card";

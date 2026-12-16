@@ -1,19 +1,25 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { XMarkIcon, Bars3Icon } from "@heroicons/react/24/solid";
+import { MoonIcon, SunIcon } from "@heroicons/react/24/outline";
 import { FaGithub, FaFacebook } from "react-icons/fa";
+import { ThemeContext } from "@/components/layout";
+import { useActiveRoute } from "@/lib/use-active-route";
 
 const NAV_MENU = [
-  { name: "Skills", href: "#skills" },
-  { name: "Certificates", href: "#certificates" },
-  { name: "Projects", href: "#projects" },
-  { name: "CV", href: "#resume" },
-  { name: "Commissions", href: "#commissions" },
-  { name: "Experience", href: "#experience" },
+  { name: "About", href: "/" },
+  { name: "Work", href: "/work" },
+  { name: "Stack", href: "/#skills" },
+  { name: "Experience", href: "/experience" },
+  { name: "GitHub", href: "/github" },
+  { name: "Contact", href: "/work#contact" },
 ];
 
 export function Navbar() {
+  const { dark, toggleTheme } = React.useContext(ThemeContext);
+  const isActiveHref = useActiveRoute();
   const [open, setOpen] = React.useState(false);
   const [scrolled, setScrolled] = React.useState(false);
 
@@ -33,45 +39,65 @@ export function Navbar() {
 
   return (
     <nav
+      aria-label="Primary navigation"
       className={`sticky top-0 z-50 w-full transition-all duration-300 ${
         scrolled
-          ? "bg-white/90 backdrop-blur-md shadow-sm border-b border-gray-100"
-          : "bg-white border-b border-gray-100"
+          ? "border-b border-gray-200/80 bg-paper/90 shadow-sm backdrop-blur-xl"
+          : "border-b border-gray-200/70 bg-paper"
       }`}
     >
-      <div className="container mx-auto px-6 h-14 flex items-center justify-between">
+      <div className="container mx-auto flex h-16 max-w-7xl items-center justify-between px-5 md:px-8">
         {/* Logo */}
-        <a
-          href="#"
-          className="text-[15px] font-extrabold text-gray-900 tracking-tight hover:opacity-80 transition-opacity"
+        <Link
+          href="/#top"
+          className="text-[15px] font-extrabold tracking-tight text-gray-950 transition-opacity hover:opacity-75"
         >
-          JEM<span className="text-blue-600">.</span>CDYN
+          JEM<span className="text-gray-800">.</span>CDYN
           <span className="ml-1.5 text-[10px] font-semibold tracking-[0.18em] uppercase text-gray-400 align-middle">
             Dev
           </span>
-        </a>
+        </Link>
 
         {/* Desktop nav links */}
-        <ul className="hidden lg:flex items-center gap-1">
+        <ul className="hidden items-center gap-0.5 xl:flex">
           {NAV_MENU.map(({ name, href }) => (
             <li key={name}>
-              <a
+              <Link
                 href={href}
-                className="text-[13px] font-medium text-gray-500 hover:text-gray-900 px-3 py-1.5 rounded-lg hover:bg-gray-100 transition-all duration-150"
+                aria-current={isActiveHref(href) ? "page" : undefined}
+                className={`rounded-full px-2.5 py-2 text-[12px] font-semibold transition 2xl:px-3 ${
+                  isActiveHref(href)
+                    ? "bg-gray-100 text-gray-950"
+                    : "text-gray-600 hover:bg-surface hover:text-gray-950"
+                }`}
               >
                 {name}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
 
+        <button
+          type="button"
+          onClick={toggleTheme}
+          aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
+          aria-pressed={dark}
+          className="ml-auto mr-2 grid h-10 w-10 place-items-center rounded-full border border-gray-200 bg-surface text-gray-800 transition hover:bg-gray-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900 xl:ml-0"
+        >
+          {dark ? (
+            <SunIcon className="h-5 w-5" aria-hidden="true" />
+          ) : (
+            <MoonIcon className="h-5 w-5" aria-hidden="true" />
+          )}
+        </button>
+
         {/* Desktop social buttons */}
-        <div className="hidden lg:flex items-center gap-2">
+        <div className="hidden items-center gap-2 xl:flex">
           <a
             href="https://www.facebook.com/jem.cdyn"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1.5 text-[12px] font-semibold text-gray-600 hover:text-blue-600 px-3 py-1.5 rounded-lg hover:bg-blue-50 transition-all duration-150"
+            className="flex items-center gap-1.5 text-[12px] font-semibold text-gray-600 hover:text-gray-900 px-3 py-1.5 rounded-lg hover:bg-gray-100 transition-all duration-150"
           >
             <FaFacebook className="w-3.5 h-3.5" />
             Facebook
@@ -90,7 +116,7 @@ export function Navbar() {
         {/* Mobile hamburger */}
         <button
           onClick={handleOpen}
-          className="lg:hidden p-1.5 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors"
+          className="rounded-full p-2 text-gray-700 transition-colors hover:bg-surface xl:hidden"
           aria-label="Toggle menu"
         >
           {open ? (
@@ -103,21 +129,26 @@ export function Navbar() {
 
       {/* Mobile menu */}
       <div
-        className={`lg:hidden overflow-hidden transition-all duration-300 ease-in-out ${
+        className={`overflow-hidden transition-all duration-300 ease-in-out xl:hidden ${
           open ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
         }`}
       >
-        <div className="container mx-auto px-6 pb-5 pt-2 border-t border-gray-100">
+        <div className="container mx-auto max-w-7xl border-t border-gray-200/70 px-5 pb-5 pt-3 md:px-8">
           <ul className="flex flex-col gap-1 mb-4">
             {NAV_MENU.map(({ name, href }) => (
               <li key={name}>
-                <a
+                <Link
                   href={href}
                   onClick={() => setOpen(false)}
-                  className="block text-[13px] font-medium text-gray-600 hover:text-gray-900 px-3 py-2 rounded-lg hover:bg-gray-100 transition-all duration-150"
+                  aria-current={isActiveHref(href) ? "page" : undefined}
+                  className={`block rounded-lg px-3 py-2 text-[13px] font-medium transition-all duration-150 ${
+                    isActiveHref(href)
+                      ? "bg-gray-100 text-gray-950"
+                      : "text-gray-600 hover:bg-gray-100 hover:text-gray-900"
+                  }`}
                 >
                   {name}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -127,7 +158,7 @@ export function Navbar() {
               href="https://www.facebook.com/jem.cdyn3"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 text-[12px] font-semibold text-gray-600 hover:text-blue-600 px-3 py-1.5 rounded-lg hover:bg-blue-50 transition-all duration-150"
+              className="flex items-center gap-1.5 text-[12px] font-semibold text-gray-600 hover:text-gray-900 px-3 py-1.5 rounded-lg hover:bg-gray-100 transition-all duration-150"
             >
               <FaFacebook className="w-3.5 h-3.5" />
               Facebook

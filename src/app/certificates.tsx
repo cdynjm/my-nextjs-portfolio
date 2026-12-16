@@ -87,20 +87,28 @@ export function Certificates() {
 
   useEffect(() => {
     if (!emblaApi) return;
-    setScrollSnaps(emblaApi.scrollSnapList());
-    onSelect();
+    const syncCarousel = () => {
+      setScrollSnaps(emblaApi.scrollSnapList());
+      onSelect();
+    };
+    const frame = window.requestAnimationFrame(syncCarousel);
     emblaApi.on("select", onSelect);
-    emblaApi.on("reInit", onSelect);
+    emblaApi.on("reInit", syncCarousel);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      emblaApi.off("select", onSelect);
+      emblaApi.off("reInit", syncCarousel);
+    };
   }, [emblaApi, onSelect]);
 
   return (
     <section
-      className="py-16 md:py-28 px-4 md:px-8 bg-[#f8f8f6] relative overflow-hidden"
+      className="py-16 md:py-28 px-4 md:px-8 bg-paper-alt relative overflow-hidden"
       id="certificates"
     >
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -top-32 -left-32 w-[400px] h-[400px] rounded-full bg-blue-50 opacity-70 blur-3xl" />
-        <div className="absolute -bottom-24 -right-24 w-[350px] h-[350px] rounded-full bg-indigo-50 opacity-60 blur-3xl" />
+        <div className="absolute -top-32 -left-32 w-[400px] h-[400px] rounded-full bg-gray-100 opacity-70 blur-3xl" />
+        <div className="absolute -bottom-24 -right-24 w-[350px] h-[350px] rounded-full bg-gray-200 opacity-60 blur-3xl" />
       </div>
 
       <div className="relative container mx-auto">
@@ -111,7 +119,7 @@ export function Certificates() {
           transition={{ duration: 0.5, delay: 0.3 }}
         >
           <div className="mb-16 text-center">
-            <span className="inline-block text-[11px] font-semibold tracking-[0.2em] uppercase text-blue-600 bg-blue-50 px-4 py-1.5 rounded-full border border-blue-100 mb-4">
+            <span className="inline-block text-[11px] font-semibold tracking-[0.2em] uppercase text-gray-900 bg-gray-100 px-4 py-1.5 rounded-full border border-gray-200 mb-4">
               Credentials
             </span>
             <h2 className="text-4xl md:text-5xl font-bold text-gray-900 tracking-tight mb-3">
@@ -124,7 +132,7 @@ export function Certificates() {
             </p>
             <div className="flex items-center justify-center gap-2 mt-5">
               <div className="w-10 h-0.5 bg-gray-300 rounded-full" />
-              <div className="w-2 h-2 rounded-full bg-blue-500" />
+              <div className="w-2 h-2 rounded-full bg-gray-900" />
               <div className="w-10 h-0.5 bg-gray-300 rounded-full" />
             </div>
           </div>
@@ -157,7 +165,7 @@ export function Certificates() {
               onClick={scrollPrev}
               aria-label="Previous certificate"
               className="hidden md:flex w-10 h-10 rounded-full border border-gray-200 items-center justify-center
-                         text-gray-600 hover:text-blue-600 hover:border-blue-200 hover:bg-blue-50
+                         text-gray-600 hover:text-gray-900 hover:border-gray-300 hover:bg-gray-100
                          transition-colors duration-200"
             >
               <ArrowLeftIcon className="w-4 h-4" />
@@ -171,7 +179,7 @@ export function Certificates() {
                   aria-label={`Go to certificate ${idx + 1}`}
                   className={`h-1.5 rounded-full transition-all duration-300 ${
                     idx === selectedIndex
-                      ? "w-6 bg-blue-600"
+                      ? "w-6 bg-gray-900"
                       : "w-1.5 bg-gray-300 hover:bg-gray-400"
                   }`}
                 />
@@ -182,7 +190,7 @@ export function Certificates() {
               onClick={scrollNext}
               aria-label="Next certificate"
               className="hidden md:flex w-10 h-10 rounded-full border border-gray-200 items-center justify-center
-                         text-gray-600 hover:text-blue-600 hover:border-blue-200 hover:bg-blue-50
+                         text-gray-600 hover:text-gray-900 hover:border-gray-300 hover:bg-gray-100
                          transition-colors duration-200"
             >
               <ArrowRightIcon className="w-4 h-4" />

@@ -8,7 +8,6 @@ import {
   FolderIcon,
 } from "@heroicons/react/24/solid";
 import { useEffect, useState, useRef } from "react";
-import GitHubCalendar from "react-github-calendar";
 
 import TypingIndicator from "@/components/typing-indicator";
 import { motion } from "framer-motion";
@@ -63,6 +62,7 @@ function Hero() {
   const [loading, setLoading] = useState(false);
   const chatEndRef = useRef<HTMLDivElement>(null);
   const [isListening, setIsListening] = useState(false);
+  const [chatOpen, setChatOpen] = useState(false);
   const recognitionRef = useRef<SpeechRecognition | null>(null);
 
   useEffect(() => {
@@ -120,6 +120,17 @@ function Hero() {
   };
 
   const [isMuted, setIsMuted] = useState(true);
+  const [showSidePortrait, setShowSidePortrait] = useState(false);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const portraitInterval = window.setInterval(() => {
+      setShowSidePortrait((showingSidePortrait) => !showingSidePortrait);
+    }, 5000);
+
+    return () => window.clearInterval(portraitInterval);
+  }, []);
 
   const typeText = (fullText: string, callback: (text: string) => void) => {
     let index = 0;
@@ -284,7 +295,6 @@ function Hero() {
 
   const fullText = "SOFTWARE DEVELOPER";
   const [displayedText, setDisplayedText] = useState("");
-  const [repos, setRepos] = useState([]);
 
   useEffect(() => {
     let index = 0;
@@ -297,7 +307,7 @@ function Hero() {
   }, []);
 
   return (
-    <header className="bg-white">
+    <header className="bg-paper">
       {/* ── AI Chat Panel ── */}
       <motion.div
         initial={{ opacity: 0, y: 10 }}
@@ -305,45 +315,56 @@ function Hero() {
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.5, delay: 0.05 }}
       >
-        <section className="max-w-2xl mx-auto px-6 pt-7 lg:pt-8 pb-4">
+        <section className="mx-auto max-w-6xl px-5 pt-4 md:px-8 md:pt-5">
           {/* Chat header */}
-          <div className="flex items-center gap-3 mb-4">
-            <div className="relative flex-shrink-0">
+          <button
+            type="button"
+            onClick={() => setChatOpen((open) => !open)}
+            aria-expanded={chatOpen}
+            aria-controls="ai-jem-chat"
+            className="ml-auto flex max-w-full items-center gap-3 rounded-full border border-gray-200/80 bg-surface/80 py-2 pl-2 pr-4 text-left shadow-sm transition hover:border-gray-300 hover:bg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900"
+          >
+            <div className="relative shrink-0">
               <Image
                 width={1024}
                 height={1024}
                 alt="AI JEM"
                 src="/image/ai-bot.webp"
-                className="h-9 w-9 rounded-xl object-cover ring-1 ring-gray-200"
+                className="h-9 w-9 rounded-full object-cover ring-1 ring-gray-200"
                 priority
               />
 
               {/* Online status dot */}
               <span className="absolute -bottom-0.5 -right-0.5 flex h-3 w-3 items-center justify-center">
                 {/* pulse ring */}
-                <span className="absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75 animate-ping" />
+                <span className="absolute inline-flex h-full w-full rounded-full bg-gray-400 opacity-75 animate-ping" />
 
                 {/* solid dot */}
-                <span className="relative inline-flex h-3 w-3 rounded-full bg-green-500 border-2 border-white" />
+                <span className="relative inline-flex h-3 w-3 rounded-full bg-gray-700 border-2 border-surface" />
               </span>
             </div>
 
             <div>
-              <p className="text-[13px] font-bold text-gray-900 leading-none">
-                Hi, I&apos;m AI JEM
+              <p className="text-[12px] font-bold leading-none text-gray-900">
+                AI JEM
               </p>
-              <p className="text-[11px] text-green-500 font-medium mt-0.5">
-                Online · Ask me anything
+              <p className="mt-1 text-[10px] font-medium text-gray-500">
+                Ask about my work
               </p>
             </div>
-          </div>
+            <span className="ml-2 inline-flex items-center gap-1.5 text-xs font-bold text-gray-900">
+              {chatOpen ? "Close" : "Chat"}
+              <span aria-hidden="true">{chatOpen ? "−" : "+"}</span>
+            </span>
+          </button>
 
           {/* Messages */}
+          {chatOpen && <div id="ai-jem-chat" className="mx-auto mt-3 max-w-2xl rounded-3xl border border-gray-200 bg-surface p-4 shadow-xl shadow-gray-900/5 md:p-5">
           <div
             className="relative bg-gray-50 border border-gray-200 rounded-2xl p-4 min-h-[72px] max-h-64 overflow-y-auto overflow-x-hidden"
             style={{
               backgroundImage:
-                "radial-gradient(circle, #dee2eb 1px, transparent 1px)",
+                "radial-gradient(circle, #d1d5db 1px, transparent 1px)",
               backgroundSize: "16px 16px",
             }}
           >
@@ -399,7 +420,7 @@ function Hero() {
                     className={`px-3.5 py-2.5 text-[12px] md:text-[13px] leading-relaxed border ${
                       msg.sender === "user"
                         ? "border-gray-300 bg-black text-white rounded-2xl rounded-br-md"
-                        : "border-gray-200 bg-white text-gray-700 rounded-2xl rounded-bl-md"
+                        : "border-gray-200 bg-surface text-gray-700 rounded-2xl rounded-bl-md"
                     }`}
                   >
                     {msg.isTyping ? (
@@ -461,7 +482,7 @@ function Hero() {
                 [&_h3]:mt-1.5
 
                 [&_a]:break-all
-                [&_a]:text-emerald-600
+                [&_a]:text-gray-700
                 [&_a]:underline
               "
                       >
@@ -512,7 +533,7 @@ function Hero() {
 
                 {/* User Avatar */}
                 {msg.sender === "user" && (
-                  <div className="ml-2 mt-0.5 w-7 h-7 rounded-full border border-gray-200 bg-white flex items-center justify-center flex-shrink-0">
+                  <div className="ml-2 mt-0.5 w-7 h-7 rounded-full border border-gray-200 bg-surface flex items-center justify-center flex-shrink-0">
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       className="w-4 h-4 text-gray-500"
@@ -534,8 +555,8 @@ function Hero() {
 
           {/* Listening indicator */}
           {isListening && (
-            <div className="flex items-center gap-2 mt-2 text-emerald-500 text-[12px] font-medium px-1">
-              <span className="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse" />
+            <div className="flex items-center gap-2 mt-2 text-gray-700 text-[12px] font-medium px-1">
+              <span className="w-1.5 h-1.5 bg-gray-500 rounded-full animate-pulse" />
               Listening...
             </div>
           )}
@@ -558,7 +579,7 @@ function Hero() {
               type="button"
               onClick={startListening}
               disabled={isListening}
-              className={`p-1.5 rounded-lg transition-colors disabled:opacity-40 ${isListening ? "text-emerald-500" : "text-gray-400 hover:text-gray-700 hover:bg-gray-200"}`}
+              className={`p-1.5 rounded-lg transition-colors disabled:opacity-40 ${isListening ? "text-gray-700" : "text-gray-400 hover:text-gray-700 hover:bg-gray-200"}`}
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -604,6 +625,7 @@ function Hero() {
               Auto Submit
             </button>
           </form>
+          </div>}
         </section>
       </motion.div>
 
@@ -619,67 +641,75 @@ function Hero() {
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.5, delay: 0.5 }}
       >
-        <div className="container mx-auto px-6 grid min-h-[60vh] w-full grid-cols-1 items-center gap-12 lg:grid-cols-2 py-8 lg:py-10">
+        <div className="container mx-auto grid min-h-[72vh] w-full max-w-6xl grid-cols-1 items-center gap-10 px-5 py-12 md:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8 lg:py-16">
           {/* Left — Info */}
-          <div className="order-2 lg:order-1 flex flex-col items-start text-center lg:items-start lg:text-left">
+          <div className="order-2 flex flex-col items-center text-center lg:order-1 lg:items-start lg:text-left">
             <hr className="mb-6 border-gray-100 w-full lg:hidden" />
 
             {/* Name block */}
-            <p className="text-[11px] font-semibold tracking-[0.1em] uppercase text-gray-400 mb-1">
-              Based in Southern Leyte, PH
+            <p className="mb-3 inline-flex items-center gap-2 rounded-full border border-gray-300 bg-surface/70 px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.13em] text-gray-950">
+              <span className="h-1.5 w-1.5 rounded-full bg-gray-900" />
+              Software developer · Southern Leyte, PH
             </p>
-            <h1 className="text-[30px] font-extrabold text-gray-900 leading-tight tracking-tight mb-1">
-              JEMUEL CADAYONA
+            <h1 className="mb-2 text-5xl font-extrabold leading-[0.95] tracking-[-0.06em] text-gray-950 sm:text-6xl md:text-7xl xl:text-[5.5rem]">
+              Jemuel
+              <span className="block text-gray-900">Cadayona</span>
             </h1>
-            <p className="font-mono text-[11px] tracking-[0.22em] uppercase text-gray-400 mb-7">
+            <p className="mb-5 font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-gray-500">
               {displayedText}
-              <span className="animate-pulse text-gray-300">|</span>
+              <span className="animate-pulse text-gray-800">|</span>
+            </p>
+
+            <p className="mb-6 max-w-xl text-[15px] leading-7 text-gray-600 md:text-base">
+              I design and build useful digital products—from polished web
+              experiences to the systems that help teams get important work
+              done.
             </p>
 
             {/* Role cards */}
-            <div className="flex flex-col gap-2 mb-5 w-full max-w-sm lg:max-w-none">
-              <div className="flex items-center gap-3 bg-gray-50 border border-gray-100 rounded-xl px-4 py-2.5 text-left">
-                <MapPinIcon className="w-4 h-4 text-gray-400 flex-shrink-0" />
+            <div className="mb-6 grid w-full max-w-xl gap-2 sm:grid-cols-2">
+              <div className="flex items-center gap-3 rounded-2xl border border-gray-200/80 bg-surface/75 px-4 py-3 text-left">
+                <MapPinIcon className="h-4 w-4 shrink-0 text-gray-900" />
                 <div>
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-gray-400 mb-0.5">
+                  <p className="mb-0.5 text-[9px] font-bold uppercase tracking-[0.12em] text-gray-400">
                     OFFICE
                   </p>
-                  <p className="text-[13px] text-gray-800 font-bold">
+                  <p className="text-xs font-bold leading-5 text-gray-800">
                     Provincial Systems Administrators Office
                   </p>
                 </div>
               </div>
-              <div className="flex items-center gap-3 bg-gray-50 border border-gray-100 rounded-xl px-4 py-2.5 text-left">
-                <BriefcaseIcon className="w-4 h-4 text-gray-400 flex-shrink-0" />
+              <div className="flex items-center gap-3 rounded-2xl border border-gray-200/80 bg-surface/75 px-4 py-3 text-left">
+                <BriefcaseIcon className="h-4 w-4 shrink-0 text-gray-900" />
                 <div>
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-gray-400 mb-0.5">
+                  <p className="mb-0.5 text-[9px] font-bold uppercase tracking-[0.12em] text-gray-400">
                     DESIGNATION
                   </p>
-                  <p className="text-[13px] text-gray-800">
+                  <p className="text-xs leading-5 text-gray-800">
                     Software Developer · Consultant
                   </p>
                 </div>
               </div>
             </div>
 
-            <div className="h-px bg-gray-100 mb-5 w-full" />
+            <div className="mb-5 h-px w-full max-w-xl bg-gray-200/80" />
 
             {/* Details */}
-            <div className="flex flex-col items-start lg:items-start gap-2.5 mb-7">
+            <div className="mb-7 flex flex-col items-start gap-2.5">
               <div className="flex items-center gap-3">
-                <MapPinIcon className="w-3.5 h-3.5 text-gray-400 flex-shrink-0" />
+                <MapPinIcon className="h-3.5 w-3.5 shrink-0 text-gray-900" />
                 <span className="text-[13px] text-gray-500">
                   Capitol Site, Southern Leyte PH
                 </span>
               </div>
               <div className="flex items-center gap-3">
-                <AcademicCapIcon className="w-3.5 h-3.5 text-gray-400 flex-shrink-0" />
+                <AcademicCapIcon className="h-3.5 w-3.5 shrink-0 text-gray-900" />
                 <span className="text-[13px] text-gray-500">
                   Graduated, Cum Laude (BSIT)
                 </span>
               </div>
               <div className="flex items-center gap-3">
-                <FolderIcon className="w-3.5 h-3.5 text-gray-400 flex-shrink-0" />
+                <FolderIcon className="h-3.5 w-3.5 shrink-0 text-gray-900" />
                 <a
                   href="/resume/CADAYONA RESUME - Aug 25, 2026.pdf"
                   target="_blank"
@@ -689,6 +719,22 @@ function Hero() {
                   My Resume
                 </a>
               </div>
+            </div>
+
+            <div className="flex flex-wrap justify-center gap-3 lg:justify-start">
+              <a
+                href="/work#projects"
+                className="inline-flex items-center gap-2 rounded-full bg-gray-950 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-gray-900/10 transition hover:-translate-y-0.5 hover:bg-gray-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900"
+              >
+                View selected work
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a
+                href="/work#contact"
+                className="inline-flex items-center rounded-full border border-gray-300 bg-surface/70 px-5 py-3 text-sm font-bold text-gray-800 transition hover:-translate-y-0.5 hover:border-gray-400 hover:bg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900"
+              >
+                Let&apos;s talk
+              </a>
             </div>
           </div>
 
@@ -713,7 +759,7 @@ function Hero() {
                 className="absolute top-0 right-0 w-24 h-24 z-0 opacity-55"
                 style={{
                   backgroundImage:
-                    "radial-gradient(circle, #8f9fb9 1px, transparent 1px)",
+                    "radial-gradient(circle, #9ca3af 1px, transparent 1px)",
                   backgroundSize: "10px 10px",
                 }}
               />
@@ -723,13 +769,16 @@ function Hero() {
                 className="absolute bottom-0 left-0 w-20 h-20 z-0 opacity-40"
                 style={{
                   backgroundImage:
-                    "radial-gradient(circle, #99a6bc 1px, transparent 1px)",
+                    "radial-gradient(circle, #9ca3af 1px, transparent 1px)",
                   backgroundSize: "10px 10px",
                 }}
               />
 
               {/* Image (always above background layers) */}
-              <div className="relative group">
+              <div
+                className="relative"
+                onMouseEnter={() => setShowSidePortrait(true)}
+              >
                 <div className="absolute inset-0 -z-10 scale-90 translate-y-4 rounded-full bg-gray-100 blur-2xl opacity-80" />
                 <div className="absolute inset-0 -z-10 m-auto w-[280px] h-[280px] lg:w-[380px] lg:h-[380px] rounded-full border-2 border-gray-100 lg:border-gray-200 hidden lg:block" />
                 <div className="absolute inset-0 -z-10 m-auto w-[310px] h-[310px] lg:w-[420px] lg:h-[420px] rounded-full border border-dashed border-gray-200 lg:border-gray-300 opacity-80 hidden lg:block" />
@@ -756,74 +805,27 @@ function Hero() {
                 <Image
                   width={1024}
                   height={1024}
-                  alt="Jemuel Cadayona"
+                  alt="Jemuel Cadayona, front-facing portrait"
                   src="/image/me-2.png"
-                  className="h-[18rem] sm:h-[22rem] lg:h-[30rem] w-auto mx-auto object-contain drop-shadow-xl relative
-               transition-opacity duration-500 ease-in-out
-               opacity-100 group-hover:opacity-0"
+                  className={`h-[18rem] sm:h-[22rem] lg:h-[30rem] w-auto mx-auto object-contain drop-shadow-xl relative
+               transition-opacity duration-500 ease-in-out ${
+                 showSidePortrait ? "opacity-0" : "opacity-100"
+               }`}
                   priority
                 />
                 <Image
                   width={1024}
                   height={1024}
-                  alt="Jemuel Cadayona"
-                  src="/image/me.png?new"
+                  alt="Jemuel Cadayona, upward-gazing portrait"
+                  src="/image/me.png"
                   className="h-[18rem] sm:h-[22rem] lg:h-[30rem] w-auto mx-auto object-contain drop-shadow-xl
                absolute inset-0 m-auto
-               transition-opacity duration-500 ease-in-out
-               opacity-0 group-hover:opacity-100"
+               transition-opacity duration-500 ease-in-out"
+                  style={{ opacity: showSidePortrait ? 1 : 0 }}
                 />
               </div>
             </div>
 
-            {/* CTAs */}
-            <div className="flex gap-2.5 mt-4">
-              <a
-                href="#projects"
-                className="px-4 py-1.5 bg-gray-900 hover:bg-gray-700 text-white text-[12px] font-bold rounded-lg transition-colors shadow-sm"
-              >
-                View My Work
-              </a>
-
-              <a
-                href="#commissions"
-                className="px-4 py-1.5 bg-white hover:bg-gray-50 text-gray-800 text-[12px] font-bold rounded-lg border border-gray-200 transition-colors"
-              >
-                Commissions
-              </a>
-            </div>
-          </div>
-        </div>
-      </motion.div>
-
-      {/* ── GitHub Contributions ── */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.5, delay: 0.5 }}
-      >
-        <div className="container mx-auto px-6 pb-16">
-          <div className="h-px bg-gray-100 mb-10" />
-          <div className="flex flex-col items-center">
-            <div className="flex items-center gap-3 mb-6">
-              <div className="h-px w-8 bg-gray-200 rounded-full" />
-              <span className="text-[11px] font-bold tracking-[0.2em] uppercase text-gray-400">
-                GitHub Contributions
-              </span>
-              <div className="h-px w-8 bg-gray-200 rounded-full" />
-            </div>
-            <div className="w-full overflow-x-auto rounded-2xl bg-gray-50 border border-gray-100 p-6">
-              <center>
-                <GitHubCalendar
-                  username="cdynjm"
-                  blockSize={14}
-                  blockMargin={5}
-                  fontSize={14}
-                  colorScheme="light"
-                />
-              </center>
-            </div>
           </div>
         </div>
       </motion.div>

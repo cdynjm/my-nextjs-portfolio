@@ -161,7 +161,7 @@ export default function Experience() {
   const hasMore = OTHERS.length > INITIAL_OTHERS_COUNT;
 
   return (
-    <section className="px-8 py-24 bg-white" id="experience">
+    <section className="bg-paper-soft px-5 py-20 md:px-8 md:py-28" id="experience">
       {/* ── Section Header ── */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -170,7 +170,7 @@ export default function Experience() {
         transition={{ duration: 0.5, delay: 0.3 }}
       >
         <div className="container mx-auto mb-20 text-center">
-          <span className="inline-block text-[11px] font-semibold tracking-[0.2em] uppercase text-blue-600 bg-blue-50 px-4 py-1.5 rounded-full border border-blue-100 mb-4">
+          <span className="inline-block text-[11px] font-semibold tracking-[0.2em] uppercase text-gray-900 bg-gray-100 px-4 py-1.5 rounded-full border border-gray-200 mb-4">
             Career
           </span>
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900 tracking-tight mb-3">
@@ -181,7 +181,7 @@ export default function Experience() {
           </p>
           <div className="flex items-center justify-center gap-2 mt-5">
             <div className="w-10 h-0.5 bg-gray-200 rounded-full" />
-            <div className="w-2 h-2 rounded-full bg-blue-500" />
+            <div className="w-2 h-2 rounded-full bg-gray-900" />
             <div className="w-10 h-0.5 bg-gray-200 rounded-full" />
           </div>
         </div>
@@ -190,7 +190,7 @@ export default function Experience() {
       {/* ── Work Experience Timeline ── */}
       <div className="container mx-auto max-w-4xl">
         <div className="relative">
-          <div className="hidden md:block absolute left-[calc(40%-1px)] top-0 bottom-0 w-px bg-gradient-to-b from-blue-200 via-blue-100 to-transparent" />
+          <div className="hidden md:block absolute left-[calc(40%-1px)] top-0 bottom-0 w-px bg-gradient-to-b from-gray-300 via-gray-200 to-transparent" />
 
           <div className="space-y-12">
             {EXPERIENCES.map((exp, index) => (
@@ -203,7 +203,7 @@ export default function Experience() {
               >
                 <div className="grid md:grid-cols-5 gap-6 items-start">
                   <div className="md:col-span-2 text-center md:text-right md:pr-10 relative">
-                    <span className="inline-block bg-blue-600 text-white text-[11px] font-bold px-3.5 py-1.5 rounded-full tracking-wide shadow-sm shadow-blue-200">
+                    <span className="inline-block bg-gray-900 text-white text-[11px] font-bold px-3.5 py-1.5 rounded-full tracking-wide shadow-sm shadow-gray-300">
                       {exp.period}
                     </span>
                     <h3 className="mt-3 text-[15px] font-bold text-gray-900 leading-snug">
@@ -213,10 +213,10 @@ export default function Experience() {
                       {exp.company} · {exp.location}
                     </p>
 
-                    <div className="hidden md:flex absolute -right-[5px] top-[9px] w-[10px] h-[10px] rounded-full bg-blue-600 ring-4 ring-white border border-blue-200 z-10" />
+                    <div className="hidden md:flex absolute -right-[5px] top-[9px] w-[10px] h-[10px] rounded-full bg-gray-900 ring-4 ring-white border border-gray-300 z-10" />
                   </div>
 
-                  <div className="md:col-span-3 bg-gray-50 border border-gray-100 rounded-2xl p-6 hover:shadow-md hover:border-blue-100 transition-all duration-300">
+                  <div className="md:col-span-3 bg-gray-50 border border-gray-100 rounded-2xl p-6 hover:shadow-md hover:border-gray-200 transition-all duration-300">
                     <p className="text-[13px] text-gray-600 leading-relaxed mb-5">
                       {exp.description}
                     </p>
@@ -225,7 +225,7 @@ export default function Experience() {
                       {exp.tech.map((tech, i) => (
                         <span
                           key={i}
-                          className="text-[11px] bg-white border border-gray-200 text-gray-700 font-medium px-2.5 py-1 rounded-full"
+                          className="text-[11px] bg-surface border border-gray-200 text-gray-700 font-medium px-2.5 py-1 rounded-full"
                         >
                           {tech}
                         </span>
@@ -242,7 +242,7 @@ export default function Experience() {
                             key={i}
                             className="flex items-start gap-2.5 text-[13px] text-gray-700"
                           >
-                            <span className="mt-[5px] w-1.5 h-1.5 rounded-full bg-blue-500 flex-shrink-0" />
+                            <span className="mt-[5px] w-1.5 h-1.5 rounded-full bg-gray-900 flex-shrink-0" />
                             {ach}
                           </li>
                         ))}

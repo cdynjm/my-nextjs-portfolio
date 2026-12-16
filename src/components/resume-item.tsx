@@ -1,5 +1,3 @@
-import { Card, Typography } from "@material-tailwind/react";
-
 interface ResumeItemProps {
   icon: React.ElementType;
   children: React.ReactNode;
@@ -8,27 +6,12 @@ interface ResumeItemProps {
 export function ResumeItem({ icon: Icon, children }: ResumeItemProps) {
   return (
     <div className="flex items-start gap-4">
-      <Card
-        placeholder=""
-        onResize={() => {}}
-        onResizeCapture={() => {}}
-        onPointerEnterCapture={() => {}}
-        onPointerLeaveCapture={() => {}}
-        color="gray"
-        className="h-12 w-12 shrink-0 items-center justify-center !rounded-lg"
-      >
+      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gray-100 text-gray-900">
         <Icon className="h-6 w-6" strokeWidth={2} />
-      </Card>
-      <Typography
-        placeholder=""
-        onResize={() => {}}
-        onResizeCapture={() => {}}
-        onPointerEnterCapture={() => {}}
-        onPointerLeaveCapture={() => {}}
-        className="w-full font-normal !text-gray-500"
-      >
+      </span>
+      <p className="w-full font-normal text-gray-600">
         {children}
-      </Typography>
+      </p>
     </div>
   );
 }

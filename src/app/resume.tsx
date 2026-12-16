@@ -24,7 +24,7 @@ const RESUME_ITEMS = [
 
 export function Resume() {
   return (
-    <section className="px-8 py-24 bg-white" id="resume">
+    <section className="bg-paper-soft px-5 py-20 md:px-8 md:py-28" id="resume">
       <div className="container mx-auto grid w-full grid-cols-1 items-center gap-16 lg:grid-cols-2">
 
         {/* Left — Text */}
@@ -34,7 +34,7 @@ export function Resume() {
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.5, delay: 0.3 }}
         >
-          <span className="inline-block text-[11px] font-semibold tracking-[0.2em] uppercase text-blue-600 bg-blue-50 px-4 py-1.5 rounded-full border border-blue-100 mb-5">
+          <span className="inline-block text-[11px] font-semibold tracking-[0.2em] uppercase text-gray-900 bg-gray-100 px-4 py-1.5 rounded-full border border-gray-200 mb-5">
             Curriculum Vitae
           </span>
 

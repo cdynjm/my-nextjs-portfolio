@@ -8,6 +8,48 @@ import { ArrowLeftIcon, ArrowRightIcon } from "@heroicons/react/24/solid";
 
 const PROJECTS = [
   {
+    img: "/projects/alma.png",
+    title: "ALMA",
+    desc: "Automated Leave Management Assistant for the Province of Southern Leyte.",
+    tech: [
+      "TypeScript",
+      "NextJS",
+      "ReactJS",
+      "Tanstack Query",
+      "Prisma",
+      "tRPC",
+      "NextAuthJS",
+      "MySQL",
+      "Google Cloud API",
+    ],
+    site: "https://alma.southernleyte.org.ph/",
+  },
+  {
+    img: "/projects/aiwms.png",
+    title: "AIWMS",
+    desc: "AI Virtual Workforce Management System — an AI agents virtual office for connected assistants and workflows.",
+    tech: [
+      "Next.js 15",
+      "App Router",
+      "React 19",
+      "TypeScript 5",
+      "Tailwind CSS 4",
+      "Lucide",
+      "Phaser 3",
+      "MySQL 8",
+      "Prisma ORM 6",
+      "Auth.js v5",
+      "Node.js Worker",
+      "PWA",
+      "C# Windows Forms",
+      "PowerShell",
+      ".NET Framework",
+      "Node.js 20+",
+      "Docker",
+      "Node.js 22",
+    ],
+  },
+  {
     img: "/projects/slgovhub.png",
     title: "SLGOVHUB",
     desc: "Landing page with AI Agent and list of all portals, developed for the Province of Southern Leyte.",
@@ -22,7 +64,7 @@ const PROJECTS = [
     site: "https://promotors.southernleyte.org.ph/",
   },
   {
-    img: "/projects/promotors-2.png?new",
+    img: "/projects/promotors-2.png",
     title: "PROMOTORS",
     desc: "A comprehensive system for managing and monitoring equipment, fuel, oil and other inventory, developed for the Province of Southern Leyte.",
     tech: [
@@ -70,37 +112,18 @@ const PROJECTS = [
     site: "https://dts.southernleyte.org.ph/",
   },
   {
-    img: "/projects/dates.png",
-    title: "DATES",
-    desc: "A comprehensive system for DTR availability monitoring, developed for the Province of Southern Leyte.",
+    img: "/projects/stockpilot.png",
+    title: "StockPilot",
+    desc: "A SaaS platform for business inventory management.",
     tech: [
+      "Laravel 13",
       "TypeScript",
-      "NextJS",
       "ReactJS",
-      "Tanstack Query",
-      "Prisma",
-      "tRPC",
-      "NextAuthJS",
-      "MySQL",
-    ],
-    site: "https://dates.southernleyte.org.ph/",
-  },
-  {
-    img: "/projects/bizibee-2.png",
-    title: "BiziBee",
-    desc: "A cloud-based Business Inventory & Sales Management System designed to help businesses simplify daily operations.",
-    tech: [
-      "TypeScript",
-      "NextJS",
-      "ReactJS",
-      "Tanstack Query",
-      "Prisma",
-      "tRPC",
-      "NextAuthJS",
+      "InertiaJS",
       "MySQL",
       "Oracle CI",
     ],
-    site: "https://bizi-bee.vercel.app/",
+    site: "https://stockpilot-business.vercel.app/",
   },
   {
     img: "/projects/solepgea-2.png",
@@ -123,10 +146,11 @@ export function Projects() {
   const [emblaRef, emblaApi] = useEmblaCarousel({
     loop: true,
     align: "center",
+    startIndex: 1,
     skipSnaps: false,
   });
 
-  const [selectedIndex, setSelectedIndex] = useState(0);
+  const [selectedIndex, setSelectedIndex] = useState(1);
   const [scrollSnaps, setScrollSnaps] = useState<number[]>([]);
 
   const scrollTo = useCallback(
@@ -143,20 +167,28 @@ export function Projects() {
 
   useEffect(() => {
     if (!emblaApi) return;
-    setScrollSnaps(emblaApi.scrollSnapList());
-    onSelect();
+    const syncCarousel = () => {
+      setScrollSnaps(emblaApi.scrollSnapList());
+      onSelect();
+    };
+    const frame = window.requestAnimationFrame(syncCarousel);
     emblaApi.on("select", onSelect);
-    emblaApi.on("reInit", onSelect);
+    emblaApi.on("reInit", syncCarousel);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      emblaApi.off("select", onSelect);
+      emblaApi.off("reInit", syncCarousel);
+    };
   }, [emblaApi, onSelect]);
 
   return (
     <section
-      className="relative py-16 md:py-28 px-4 md:px-8 bg-[#f8f8f6] overflow-hidden"
+      className="relative py-16 md:py-28 px-4 md:px-8 bg-paper-alt overflow-hidden"
       id="projects"
     >
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -top-32 -right-32 w-[500px] h-[500px] rounded-full bg-blue-50 opacity-60 blur-3xl" />
-        <div className="absolute -bottom-24 -left-24 w-[400px] h-[400px] rounded-full bg-indigo-50 opacity-50 blur-3xl" />
+        <div className="absolute -top-32 -right-32 w-[500px] h-[500px] rounded-full bg-gray-100 opacity-60 blur-3xl" />
+        <div className="absolute -bottom-24 -left-24 w-[400px] h-[400px] rounded-full bg-gray-200 opacity-50 blur-3xl" />
       </div>
 
       <div className="relative container mx-auto">
@@ -168,7 +200,7 @@ export function Projects() {
           className="mb-16"
         >
           <div className="flex flex-col items-center text-center gap-4">
-            <span className="text-[11px] font-semibold tracking-[0.2em] uppercase text-blue-600 bg-blue-50 px-4 py-1.5 rounded-full border border-blue-100">
+            <span className="text-[11px] font-semibold tracking-[0.2em] uppercase text-gray-900 bg-gray-100 px-4 py-1.5 rounded-full border border-gray-200">
               Portfolio
             </span>
 
@@ -184,7 +216,7 @@ export function Projects() {
 
             <div className="flex items-center gap-2 mt-2">
               <div className="w-10 h-0.5 bg-gray-300 rounded-full" />
-              <div className="w-2 h-2 rounded-full bg-blue-500" />
+              <div className="w-2 h-2 rounded-full bg-gray-900" />
               <div className="w-10 h-0.5 bg-gray-300 rounded-full" />
             </div>
           </div>
@@ -214,7 +246,7 @@ export function Projects() {
               onClick={scrollPrev}
               aria-label="Previous project"
               className="hidden md:flex w-10 h-10 rounded-full border border-gray-200 items-center justify-center
-                         text-gray-600 hover:text-blue-600 hover:border-blue-200 hover:bg-blue-50
+                         text-gray-600 hover:text-gray-900 hover:border-gray-300 hover:bg-gray-100
                          transition-colors duration-200"
             >
               <ArrowLeftIcon className="w-4 h-4" />
@@ -228,7 +260,7 @@ export function Projects() {
                   aria-label={`Go to project ${idx + 1}`}
                   className={`h-1.5 rounded-full transition-all duration-300 ${
                     idx === selectedIndex
-                      ? "w-6 bg-blue-600"
+                      ? "w-6 bg-gray-900"
                       : "w-1.5 bg-gray-300 hover:bg-gray-400"
                   }`}
                 />
@@ -239,7 +271,7 @@ export function Projects() {
               onClick={scrollNext}
               aria-label="Next project"
               className="hidden md:flex w-10 h-10 rounded-full border border-gray-200 items-center justify-center
-                         text-gray-600 hover:text-blue-600 hover:border-blue-200 hover:bg-blue-50
+                         text-gray-600 hover:text-gray-900 hover:border-gray-300 hover:bg-gray-100
                          transition-colors duration-200"
             >
               <ArrowRightIcon className="w-4 h-4" />
