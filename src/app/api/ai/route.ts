@@ -28,7 +28,11 @@ const generateWithModel = async (
 
 export async function POST(req: NextRequest) {
   try {
-    const { text } = await req.json();
+    const body = (await req.json()) as {
+      text?: unknown;
+      history?: unknown;
+    };
+    const { text } = body;
 
     if (typeof text !== "string" || !text.trim()) {
       return Response.json(
@@ -38,6 +42,38 @@ export async function POST(req: NextRequest) {
     }
 
     const userText = text.trim();
+    if (userText.length > 2000) {
+      return Response.json(
+        { error: "Please keep your question under 2,000 characters." },
+        { status: 413 },
+      );
+    }
+
+    const history = Array.isArray(body.history)
+      ? body.history
+          .slice(-8)
+          .flatMap((turn: unknown) => {
+            if (typeof turn !== "object" || turn === null || Array.isArray(turn)) {
+              return [];
+            }
+
+            const entry = turn as { role?: unknown; content?: unknown };
+            if (
+              (entry.role !== "user" && entry.role !== "assistant") ||
+              typeof entry.content !== "string" ||
+              !entry.content.trim()
+            ) {
+              return [];
+            }
+
+            const speaker = entry.role === "assistant" ? "AI JEM" : "Visitor";
+            return [`${speaker}: ${entry.content.trim().slice(0, 1200)}`];
+          })
+      : [];
+    const conversation = [
+      ...history,
+      `Visitor's current question: ${userText}`,
+    ].join("\n\n");
 
     /*
      * ============================================================
@@ -50,7 +86,7 @@ export async function POST(req: NextRequest) {
 
       const primaryResponse = await generateWithModel(
         PRIMARY_MODEL,
-        userText,
+        conversation,
       );
 
       const responseText = primaryResponse.text?.trim() ?? "";
@@ -91,7 +127,7 @@ export async function POST(req: NextRequest) {
 
       const fallbackResponse = await generateWithModel(
         FALLBACK_MODEL,
-        userText,
+        conversation,
       );
 
       const responseText =

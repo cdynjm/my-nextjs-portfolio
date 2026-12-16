@@ -1,4 +1,4 @@
-import { BottomNavbar, Footer, Navbar, RouteScrollTop } from "@/components";
+import { BottomNavbar, Footer, Navbar, NProgress, RouteScrollTop } from "@/components";
 
 export default function PortfolioLayout({
   children,
@@ -6,6 +6,7 @@ export default function PortfolioLayout({
   return (
     <>
       <RouteScrollTop />
+      <NProgress />
       <Navbar />
       <main id="top">{children}</main>
       <Footer />

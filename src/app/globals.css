@@ -147,6 +147,16 @@
   background-clip: padding-box;
 }
 
+.nprogress-bar {
+  background: #111111;
+  box-shadow: 0 0 8px rgb(0 0 0 / 20%);
+}
+
+.dark .nprogress-bar {
+  background: #ffffff;
+  box-shadow: 0 0 8px rgb(255 255 255 / 25%);
+}
+
 .github-contribution-calendar .react-activity-calendar__scroll-container {
   max-width: none !important;
   overflow: visible !important;
