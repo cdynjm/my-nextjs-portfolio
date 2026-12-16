@@ -10,7 +10,7 @@
   "homepage": "https://demos.creative-tim.com/nextjs-tailwind-portfolio-page",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint ."
   },
@@ -34,8 +34,8 @@
     "remark-gfm": "^4.0.1"
   },
   "devDependencies": {
-    "@types/cheerio": "^0.22.35",
     "@tailwindcss/postcss": "^4.3.5",
+    "@types/cheerio": "^0.22.35",
     "@types/node": "^22.16.0",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
