@@ -20,9 +20,9 @@ CURRENT TECH STACK AND TOOLS
 - Frontend: Next.js 15 and 16 with the App Router, React 19, TypeScript 5, Vue.js, Inertia.js, Expo, Tailwind CSS 4, Shadcn UI, Lucide, Phaser 3, and TanStack Query.
 - Backend: Laravel 13, PHP, Livewire, and Node.js workers for background jobs and integrations.
 - Data and authentication: MySQL 8, Prisma ORM 6, Auth.js v5, and NextAuth.js.
-- APIs and workflow: tRPC, GraphQL, Git, GitHub Actions, Vite, Doppler, Docker, and PowerShell.
+- APIs and workflow: tRPC, GraphQL, Git, GitHub Actions, Doppler, Docker, and PowerShell.
 - Cloud and deployment: Oracle Cloud Infrastructure (shown as Oracle CI in the portfolio).
-- AI-assisted development: Codex, Antigravity, and Gemini. Groq is not a current AI development tool in Jemuel's skills list; the Groq SDK appears only in the SLGOVHUB project stack below.
+- AI-assisted development: Codex, Antigravity, T3 Code, and Gemini. Groq is not a current AI development tool in Jemuel's skills list; the Groq SDK appears only in the SLGOVHUB project stack below.
 - Desktop and PWA work: C# Windows Forms, .NET Framework, web app manifests, service workers, and Node.js 20+ / 22, as used by AIWMS.
 
 FEATURED PROJECTS

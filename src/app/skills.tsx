@@ -29,7 +29,7 @@ const SKILLS = [
     icon: WrenchIcon,
     title: "Tools and Workflow",
     children:
-      "I use Git, GitHub Actions, Vite, Prisma, GraphQL, tRPC, Docker, and PowerShell for source control, integrations, background work, and packaging.",
+      "I use Git, GitHub Actions, Docker, Prisma, GraphQL, tRPC, and PowerShell for source control, integrations, background work, and packaging.",
   },
   {
     icon: CircleStackIcon,
@@ -41,7 +41,7 @@ const SKILLS = [
     icon: SparklesIcon,
     title: "AI-Assisted Development",
     children:
-      "I use Codex and Antigravity for coding support, and Gemini to explore ideas and solutions. I also build AI agent experiences and connected workflows.",
+      "I use Codex, Antigravity, T3 Code, and Gemini for coding support and to explore ideas and solutions. I also build AI agent experiences and connected workflows.",
   },
   {
     icon: CloudIcon,
@@ -68,7 +68,7 @@ const TECHSTACKS = [
   { image: "react-query.webp", name: "TanStack" },
   { image: "prisma.png", name: "Prisma" },
   { image: "mysql.png", name: "MySQL" },
-  { image: "vite.svg", name: "Vite" },
+  { image: "docker.svg", name: "Docker" },
   { image: "git.png", name: "Git" },
   { image: "github actions.png", name: "GH Actions" },
   { image: "doppler.svg", name: "Doppler" },
