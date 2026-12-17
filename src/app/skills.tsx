@@ -75,7 +75,7 @@ const TECHSTACKS = [
   { image: "oracle-cloud.webp", name: "Oracle CI" },
   { image: "codex.png", name: "Codex" },
   { image: "antigravity.png", name: "Antigravity" },
-  { image: "gemini.png", name: "Gemini" },
+  { image: "t3-code.svg", name: "T3 Code" },
 ];
 
 export function Skills() {
