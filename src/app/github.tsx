@@ -8,6 +8,7 @@ import { GitHubCalendar } from "react-github-calendar";
 import {
   ArrowUpRightIcon,
   CodeBracketIcon,
+  LockClosedIcon,
   StarIcon,
 } from "@heroicons/react/24/outline";
 import { FaGithub } from "react-icons/fa";
@@ -74,6 +75,215 @@ function useGitHubData<T>(path: string) {
 }
 
 const numberFormat = new Intl.NumberFormat("en");
+const percentageFormat = new Intl.NumberFormat("en", {
+  maximumFractionDigits: 1,
+});
+
+const LANGUAGE_COLORS: Record<string, string> = {
+  TypeScript: "#3178c6",
+  CSS: "#663399",
+  JavaScript: "#f1e05a",
+  Vue: "#41b883",
+  PHP: "#4F5D95",
+  Blade: "#f7523f",
+  HTML: "#e34c26",
+  "C#": "#178600",
+  Kotlin: "#A97BFF",
+  Python: "#3572A5",
+  Java: "#b07219",
+  "C++": "#f34b7d",
+  C: "#555555",
+  Shell: "#89e051",
+  PowerShell: "#012456",
+  Dockerfile: "#384d54",
+  SCSS: "#c6538c",
+  Go: "#00ADD8",
+  Rust: "#dea584",
+  JSON: "#292929",
+  Markdown: "#083fa1",
+};
+
+const PRIVATE_PROJECTS = [
+  {
+    name: "ALMA",
+    description:
+      "Automated Leave Management Assistant for the Province of Southern Leyte.",
+    languages: ["TypeScript"],
+  },
+  {
+    name: "AIWMS",
+    description:
+      "AI Virtual Workforce Management System — an AI agents virtual office for connected assistants and workflows.",
+    languages: ["TypeScript", "C#", "PowerShell"],
+  },
+  {
+    name: "SLGOVHUB Web App",
+    description:
+      "Landing page with AI Agent and list of all portals, developed for the Province of Southern Leyte.",
+    languages: ["TypeScript", "JavaScript"],
+  },
+  {
+    name: "PROMOTORS",
+    description:
+      "A comprehensive system for managing and monitoring equipment, fuel, oil and other inventory, developed for the Province of Southern Leyte.",
+    languages: ["TypeScript"],
+  },
+  {
+    name: "BudgeTRACK",
+    description:
+      "A comprehensive system for managing and monitoring budget allocations and expenditures, developed for the Province of Southern Leyte.",
+    languages: ["TypeScript"],
+  },
+  {
+    name: "DOTA | DTS",
+    description:
+      "A comprehensive system for tracking documents and transactions using QR Code, developed for the Province of Southern Leyte.",
+    languages: ["PHP", "JavaScript", "SCSS"],
+  },
+  {
+    name: "StockPilot",
+    description: "A SaaS platform for business inventory management.",
+    languages: ["PHP"],
+  },
+  {
+    name: "SOLEPGEA",
+    description:
+      "A comprehensive system for managing and monitoring contributions & loans of employees, developed for the Province of Southern Leyte.",
+    languages: ["PHP", "TypeScript"],
+  },
+] as const;
+
+function languageColor(language: string) {
+  return LANGUAGE_COLORS[language] ?? "#8b949e";
+}
+
+function useGitHubLanguages(
+  repositories: GitHubRepository[] | null | undefined,
+) {
+  const [languagesByRepository, setLanguagesByRepository] = useState<
+    Record<number, Record<string, number> | null>
+  >({});
+
+  useEffect(() => {
+    if (!repositories?.length) {
+      setLanguagesByRepository({});
+      return;
+    }
+
+    const controller = new AbortController();
+    let active = true;
+    const timeout = window.setTimeout(() => controller.abort(), 10_000);
+    setLanguagesByRepository({});
+
+    Promise.all(
+      repositories.map(async (repository) => {
+        try {
+          const response = await fetch(
+            `https://api.github.com/repos/${USERNAME}/${encodeURIComponent(repository.name)}/languages`,
+            {
+              headers: { Accept: "application/vnd.github+json" },
+              signal: controller.signal,
+            },
+          );
+
+          if (!response.ok) return [repository.id, null] as const;
+
+          const languageBytes = (await response.json()) as Record<
+            string,
+            number
+          >;
+          return [repository.id, languageBytes] as const;
+        } catch {
+          return [repository.id, null] as const;
+        }
+      }),
+    )
+      .then((results) => {
+        if (!active) return;
+
+        const nextLanguagesByRepository: Record<
+          number,
+          Record<string, number> | null
+        > = {};
+        results.forEach(([repositoryId, languageBytes]) => {
+          nextLanguagesByRepository[repositoryId] = languageBytes;
+        });
+        setLanguagesByRepository(nextLanguagesByRepository);
+      })
+      .finally(() => window.clearTimeout(timeout));
+
+    return () => {
+      active = false;
+      window.clearTimeout(timeout);
+      controller.abort();
+    };
+  }, [repositories]);
+
+  return languagesByRepository;
+}
+
+function RepositoryLanguageBreakdown({
+  repositoryName,
+  languages,
+}: {
+  repositoryName: string;
+  languages: Record<string, number>;
+}) {
+  const entries = Object.entries(languages)
+    .filter(([, bytes]) => bytes > 0)
+    .sort(([, leftBytes], [, rightBytes]) => rightBytes - leftBytes);
+  const totalBytes = entries.reduce((total, [, bytes]) => total + bytes, 0);
+
+  if (totalBytes === 0) return null;
+
+  const breakdown = entries
+    .map(
+      ([name, bytes]) =>
+        `${name} ${percentageFormat.format((bytes / totalBytes) * 100)}%`,
+    )
+    .join(", ");
+
+  return (
+    <div className="mt-4">
+      <p className="mb-2 text-[11px] font-semibold text-gray-700">Languages</p>
+      <div
+        role="img"
+        aria-label={`${repositoryName} language breakdown: ${breakdown}`}
+        className="flex h-1.5 w-full overflow-hidden rounded-full bg-gray-200"
+      >
+        {entries.map(([language, bytes]) => (
+          <span
+            key={language}
+            aria-hidden="true"
+            className="h-full shrink-0"
+            style={{
+              width: `${(bytes / totalBytes) * 100}%`,
+              backgroundColor: languageColor(language),
+            }}
+          />
+        ))}
+      </div>
+      <ul className="mt-2 flex flex-wrap gap-x-3 gap-y-1.5 text-[10px] leading-4 text-gray-500">
+        {entries.map(([language, bytes]) => (
+          <li
+            key={language}
+            className="inline-flex items-center gap-1 whitespace-nowrap"
+          >
+            <span
+              aria-hidden="true"
+              className="h-1.5 w-1.5 shrink-0 rounded-full"
+              style={{ backgroundColor: languageColor(language) }}
+            />
+            <span>{language}</span>
+            <span className="text-gray-400">
+              {percentageFormat.format((bytes / totalBytes) * 100)}%
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 function shortDate(value: string) {
   return new Intl.DateTimeFormat("en", {
@@ -89,6 +299,7 @@ export default function GitHub() {
   const repositories = useGitHubData<GitHubRepository[]>(
     "/repos?type=owner&sort=pushed&direction=desc&per_page=4",
   );
+  const languagesByRepository = useGitHubLanguages(repositories);
 
   const stats = profile
     ? [
@@ -254,6 +465,11 @@ export default function GitHub() {
               <h3 className="mt-1 text-2xl font-extrabold tracking-tight text-gray-950 md:text-3xl">
                 Fresh from the repo list
               </h3>
+              <p className="mt-2 max-w-xl text-xs leading-5 text-gray-500">
+                This page shows selected public repositories alongside non-clickable
+                summaries of private projects. Other work is omitted for privacy
+                and confidentiality.
+              </p>
             </div>
             <a
               href={`${PROFILE_URL}?tab=repositories`}
@@ -280,45 +496,130 @@ export default function GitHub() {
             </p>
           ) : (
             <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-              {repositories.map((repository) => (
-                <a
-                  key={repository.id}
-                  href={repository.html_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex min-h-52 flex-col rounded-2xl border border-gray-200/80 bg-surface p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-gray-400 hover:shadow-xl hover:shadow-gray-900/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900"
-                >
-                  <div className="flex items-start justify-between gap-3">
-                    <span className="grid h-10 w-10 place-items-center rounded-xl bg-gray-100 text-gray-900 transition group-hover:bg-gray-200">
-                      <CodeBracketIcon className="h-5 w-5" aria-hidden="true" />
-                    </span>
-                    <ArrowUpRightIcon className="h-4 w-4 text-gray-400 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-gray-900" aria-hidden="true" />
-                  </div>
-                  <h4 className="mt-5 break-words text-base font-bold text-gray-950">
-                    {repository.name}
-                  </h4>
-                  <p className="mt-2 line-clamp-3 text-sm leading-5 text-gray-500">
-                    {repository.description || "A public project on GitHub."}
-                  </p>
-                  <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-2 pt-5 text-xs text-gray-500">
-                    {repository.language && (
-                      <span className="inline-flex items-center gap-1.5">
-                        <span className="h-2 w-2 rounded-full bg-gray-900" />
-                        {repository.language}
+              {repositories.map((repository) => {
+                const languageBytes = languagesByRepository[repository.id];
+                const hasLanguageBreakdown = Boolean(
+                  languageBytes &&
+                    Object.values(languageBytes).some((bytes) => bytes > 0),
+                );
+
+                return (
+                  <a
+                    key={repository.id}
+                    href={repository.html_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex min-h-52 flex-col rounded-2xl border border-gray-200/80 bg-surface p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-gray-400 hover:shadow-xl hover:shadow-gray-900/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900"
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      <span className="grid h-10 w-10 place-items-center rounded-xl bg-gray-100 text-gray-900 transition group-hover:bg-gray-200">
+                        <CodeBracketIcon className="h-5 w-5" aria-hidden="true" />
                       </span>
+                      <ArrowUpRightIcon className="h-4 w-4 text-gray-400 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-gray-900" aria-hidden="true" />
+                    </div>
+                    <h4 className="mt-5 break-words text-base font-bold text-gray-950">
+                      {repository.name}
+                    </h4>
+                    <p className="mt-2 line-clamp-3 text-sm leading-5 text-gray-500">
+                      {repository.description || "A public project on GitHub."}
+                    </p>
+                    {hasLanguageBreakdown ? (
+                      <RepositoryLanguageBreakdown
+                        repositoryName={repository.name}
+                        languages={languageBytes ?? {}}
+                      />
+                    ) : (
+                      repository.language && (
+                        <span className="mt-4 inline-flex items-center gap-1.5 text-xs text-gray-500">
+                          <span
+                            aria-hidden="true"
+                            className="h-2 w-2 rounded-full"
+                            style={{
+                              backgroundColor: languageColor(repository.language),
+                            }}
+                          />
+                          {repository.language}
+                        </span>
+                      )
                     )}
-                    <span className="inline-flex items-center gap-1">
-                      <StarIcon className="h-3.5 w-3.5" aria-hidden="true" />
-                      {numberFormat.format(repository.stargazers_count)}
-                    </span>
-                    <span title={`Pushed ${shortDate(repository.pushed_at)}`}>
-                      Updated {shortDate(repository.pushed_at)}
-                    </span>
-                  </div>
-                </a>
-              ))}
+                    <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-2 pt-5 text-xs text-gray-500">
+                      <span className="inline-flex items-center gap-1">
+                        <StarIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                        {numberFormat.format(repository.stargazers_count)}
+                      </span>
+                      <span title={`Pushed ${shortDate(repository.pushed_at)}`}>
+                        Updated {shortDate(repository.pushed_at)}
+                      </span>
+                    </div>
+                  </a>
+                );
+              })}
             </div>
           )}
+
+          <section className="mt-12" aria-labelledby="private-projects-heading">
+            <div className="mb-5">
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-gray-900">
+                Private repositories
+              </p>
+              <h3
+                id="private-projects-heading"
+                className="mt-1 text-2xl font-extrabold tracking-tight text-gray-950 md:text-3xl"
+              >
+                Selected private projects
+              </h3>
+              <p className="mt-2 max-w-2xl text-xs leading-5 text-gray-500">
+                These are non-clickable summaries using project details already
+                published on this portfolio. Language names are shown without
+                percentages because private repository code is not available here.
+              </p>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+              {PRIVATE_PROJECTS.map((project) => (
+                <article
+                  key={project.name}
+                  className="flex min-h-52 flex-col rounded-2xl border border-gray-200/80 bg-surface p-5 shadow-sm"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <span className="grid h-10 w-10 place-items-center rounded-xl bg-gray-100 text-gray-700">
+                      <LockClosedIcon className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <span className="inline-flex items-center gap-1 rounded-full border border-gray-200 bg-gray-100 px-2.5 py-1 text-[10px] font-semibold text-gray-600">
+                      <LockClosedIcon className="h-3 w-3" aria-hidden="true" />
+                      Private
+                    </span>
+                  </div>
+                  <h4 className="mt-5 break-words text-base font-bold text-gray-950">
+                    {project.name}
+                  </h4>
+                  <p className="mt-2 line-clamp-3 text-sm leading-5 text-gray-500">
+                    {project.description}
+                  </p>
+                  <div className="mt-auto pt-4">
+                    <p className="mb-2 text-[11px] font-semibold text-gray-700">
+                      Languages
+                    </p>
+                    <ul className="flex flex-wrap gap-x-3 gap-y-1.5 text-[10px] leading-4 text-gray-500">
+                      {project.languages.map((language) => (
+                        <li
+                          key={language}
+                          className="inline-flex items-center gap-1 whitespace-nowrap"
+                        >
+                          <span
+                            aria-hidden="true"
+                            className="h-1.5 w-1.5 shrink-0 rounded-full"
+                            style={{ backgroundColor: languageColor(language) }}
+                          />
+                          {language}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
         </div>
       </div>
     </section>
