@@ -99,7 +99,7 @@ function Hero() {
                     DESIGNATION
                   </p>
                   <p className="text-xs leading-5 text-gray-800">
-                    Software Developer · Consultant
+                    Systems, Infrastructure & AI · Consultant
                   </p>
                 </div>
               </div>
