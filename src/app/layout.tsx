@@ -3,13 +3,13 @@ import type { Metadata, Viewport } from "next";
 import { Layout, FixedPlugin } from "@/components";
 
 export const metadata: Metadata = {
-  title: "Jemuel Cadayona | Software Developer",
+  title: "Jemuel Cadayona | Systems, Infrastructure & AI Consultant",
   description:
-    "I’m Jemuel Cadayona, a software developer building thoughtful web experiences and practical systems for people and teams.",
+    "Jemuel Cadayona is a Systems, Infrastructure & AI Consultant building practical platforms, connected AI workflows, and reliable production systems.",
   openGraph: {
-    title: "Jemuel Cadayona | Software Developer",
+    title: "Jemuel Cadayona | Systems, Infrastructure & AI Consultant",
     description:
-      "Selected projects, experience, skills, and open-source work by Jemuel Cadayona.",
+      "Selected systems, AI-enabled projects, infrastructure work, and professional experience by Jemuel Cadayona.",
     type: "website",
   },
 };

@@ -41,7 +41,7 @@ const SKILLS = [
     icon: SparklesIcon,
     title: "AI-Assisted Development",
     children:
-      "I use Codex, Antigravity, T3 Code, and Gemini for coding support and to explore ideas and solutions. I also build AI agent experiences and connected workflows.",
+      "I use Codex, Antigravity, and T3 Code for coding support and to explore ideas and solutions. I also build AI agent experiences and connected workflows.",
   },
   {
     icon: CloudIcon,

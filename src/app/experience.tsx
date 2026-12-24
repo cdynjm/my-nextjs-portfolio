@@ -6,33 +6,61 @@ import { ChevronDownIcon } from "@heroicons/react/24/solid";
 
 const EXPERIENCES = [
   {
-    period: "2024 - Present",
-    title: "Software Developer | Consultant",
+    period: "2026 - Present",
+    title: "Systems, Infrastructure & AI Consultant",
     company: "Provincial Systems A.O.",
     location: "Remote",
     description:
-      "Leading the design, development, and deployment of enterprise-grade web applications and internal government systems. Building scalable full-stack solutions using Next.js, React, TypeScript, tRPC, Prisma, Laravel, and MySQL. Responsible for system architecture, database design, API development, performance optimization, CI/CD automation, and maintaining secure, reliable production environments that streamline office operations and document management workflows.",
+      "Leading systems architecture, infrastructure, and AI initiatives for government and enterprise platforms. Guiding full-stack delivery while shaping database and API architecture, CI/CD, cloud infrastructure, performance, production operations, and connected AI workflows.",
     tech: [
       "Next.js",
       "React",
       "TypeScript",
-      "tRPC",
-      "Prisma",
       "Laravel",
-      "Livewire",
+      "PHP",
+      "Node.js",
+      "tRPC",
+      "Hono",
+      "GraphQL",
+      "Prisma",
       "MySQL",
-      "TanStack Query",
+      "PostgreSQL",
+      "Docker",
       "GitHub Actions",
-      "TailwindCSS",
-      "ShadCN UI",
+      "PowerShell",
+      "Oracle Cloud",
+      "AI Workflows",
     ],
     achievements: [
-      "Designed and deployed multiple enterprise and government-focused systems used across various offices",
-      "Implemented CI/CD pipelines with GitHub Actions to automate testing and deployments",
-      "Developed scalable APIs and database architectures supporting high-volume transactional workflows",
-      "Improved application performance through query optimization, caching strategies, and efficient data fetching",
-      "Built modern full-stack applications using Next.js, tRPC, Prisma, and TypeScript",
-      "Maintained secure production environments while ensuring reliability, uptime, and system stability",
+      "Lead architecture and delivery across government and enterprise systems",
+      "Develop AI-enabled experiences and connected agent workflows across portfolio projects",
+      "Guide CI/CD, cloud infrastructure, production support, performance, and system reliability",
+    ],
+  },
+  {
+    period: "2024 - 2026",
+    title: "Software Developer",
+    company: "Provincial Systems A.O.",
+    location: "Remote",
+    description:
+      "Developed and rolled out government and enterprise systems for document, operational, financial, association, inventory, and portal workflows. Built full-stack applications, databases, and APIs, and supported deployments and production operations.",
+    tech: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Laravel",
+      "PHP",
+      "Node.js",
+      "Prisma",
+      "MySQL",
+      "PostgreSQL",
+      "Docker",
+      "GitHub Actions",
+    ],
+    achievements: [
+      "Developed and deployed government and enterprise systems used across multiple offices",
+      "Built full-stack applications and APIs with relational database architectures",
+      "Supported user orientations, production rollouts, CI/CD, and system maintenance",
     ],
   },
 
@@ -177,7 +205,7 @@ export default function Experience() {
             Professional Experience
           </h2>
           <p className="text-[15px] text-gray-500">
-            My journey in software development
+            Systems, infrastructure, and AI work for practical operational needs
           </p>
           <div className="flex items-center justify-center gap-2 mt-5">
             <div className="w-10 h-0.5 bg-gray-200 rounded-full" />

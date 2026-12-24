@@ -18,7 +18,7 @@ const RESUME_ITEMS = [
   },
   {
     icon: CursorArrowRaysIcon,
-    children: "Full Stack Software Developer",
+    children: "Systems, Infrastructure & AI Consultant",
   },
 ];
 
@@ -43,14 +43,13 @@ export function Resume() {
           </h2>
 
           <p className="text-[15px] leading-relaxed text-gray-500 mb-6 max-w-sm">
-            I am a passionate Software Developer with a strong focus on
-            building efficient, user-centric applications. I specialize in
-            full-stack web development and enjoy solving real-world problems
-            through clean, scalable code.
+            I design, build, and support practical systems that connect
+            applications, infrastructure, and AI. My work spans full-stack
+            platforms, data and API design, and production delivery.
           </p>
 
           <a
-            href="/resume/CADAYONA RESUME - Aug 25, 2026.pdf"
+            href="/resume/Cadayona-Resume-Systems-Infrastructure-AI-Consultant.pdf"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 text-[13px] font-semibold text-gray-800 hover:text-gray-500 transition-colors group"

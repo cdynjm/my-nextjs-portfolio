@@ -124,7 +124,7 @@ function Hero() {
               <div className="flex items-center gap-3">
                 <FolderIcon className="h-3.5 w-3.5 shrink-0 text-gray-900" />
                 <a
-                  href="/resume/CADAYONA RESUME - Aug 25, 2026.pdf"
+                  href="/resume/Cadayona-Resume-Systems-Infrastructure-AI-Consultant.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-[13px] text-gray-800 font-medium underline underline-offset-4 hover:text-gray-500 transition-colors"

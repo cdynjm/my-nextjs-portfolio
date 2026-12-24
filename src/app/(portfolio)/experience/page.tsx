@@ -6,7 +6,7 @@ import Resume from "@/app/resume";
 export const metadata: Metadata = {
   title: "Experience | Jemuel Cadayona",
   description:
-    "Professional experience, certifications, and education of software developer Jemuel Cadayona.",
+    "Professional experience, certifications, and education of Systems, Infrastructure & AI Consultant Jemuel Cadayona.",
 };
 
 export default function ExperiencePage() {
