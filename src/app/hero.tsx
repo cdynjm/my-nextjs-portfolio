@@ -24,7 +24,7 @@ function Hero() {
     return () => window.clearInterval(portraitInterval);
   }, []);
 
-  const fullText = "SOFTWARE DEVELOPER";
+  const fullText = "Systems, Infrastructure & AI Consultant";
   const [displayedText, setDisplayedText] = useState("");
 
   useEffect(() => {
