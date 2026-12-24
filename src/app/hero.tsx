@@ -62,7 +62,7 @@ function Hero() {
             {/* Name block */}
             <p className="mb-3 inline-flex items-center gap-2 rounded-full border border-gray-300 bg-surface/70 px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.13em] text-gray-950">
               <span className="h-1.5 w-1.5 rounded-full bg-gray-900" />
-              Software developer · Southern Leyte, PH
+              Freelance | Consultant · So. Leyte, PH
             </p>
             <h1 className="mb-2 text-5xl font-extrabold leading-[0.95] tracking-[-0.06em] text-gray-950 sm:text-6xl md:text-7xl xl:text-[5.5rem]">
               Jemuel
