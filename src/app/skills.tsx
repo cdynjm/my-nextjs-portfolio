@@ -29,7 +29,7 @@ const SKILLS = [
     icon: WrenchIcon,
     title: "Tools and Workflow",
     children:
-      "I use Git, GitHub Actions, Docker, Prisma, GraphQL, tRPC, and PowerShell for source control, integrations, background work, and packaging.",
+      "I use Git and GitHub Actions for source control and delivery, Docker to package services, and Prisma, GraphQL, and tRPC for connected data and API work.",
   },
   {
     icon: CircleStackIcon,
@@ -47,7 +47,7 @@ const SKILLS = [
     icon: CloudIcon,
     title: "CI/CD & Deployment",
     children:
-      "I automate delivery with GitHub Actions, package Node.js services with Docker, and build Windows tools with C# Windows Forms, PowerShell, and .NET Framework. I also work with Oracle Cloud Infrastructure.",
+      "I automate delivery with GitHub Actions, package Node.js services with Docker, deploy with cloud and VPS hosting, and build Windows tools with C# Windows Forms and .NET Framework.",
   },
 ];
 

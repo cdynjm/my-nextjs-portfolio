@@ -21,7 +21,7 @@ CURRENT TECH STACK AND TOOLS
 - Frontend: Next.js App Router, React, TypeScript, Vue.js, Inertia.js, Expo, Tailwind CSS, Shadcn UI, Lucide, Phaser 3, and TanStack Query.
 - Backend and APIs: Laravel, PHP, Livewire, Node.js workers, Hono, tRPC, and GraphQL.
 - Data and authentication: MySQL, MariaDB, PostgreSQL, Prisma ORM, Drizzle ORM, Auth.js, and NextAuth.js.
-- Infrastructure and delivery: Git, GitHub Actions, Vite, Docker, PowerShell, Oracle Cloud Infrastructure, CI/CD, and production support.
+- Infrastructure and delivery: Git, GitHub Actions, Vite, Docker, Cloud Hosting / VPS Hosting, CI/CD, and production support.
 - AI-assisted development: Codex, Antigravity, and T3 Code. AI work includes agent experiences and connected workflows. Groq is not a current AI development tool in Jemuel's skills list; the Groq SDK appears only in the SLGOVHUB project stack below.
 - Desktop and PWA work: C# Windows Forms, .NET Framework, web app manifests, service workers, and Node.js 20+ / 22, as used by AIWMS.
 
@@ -44,7 +44,7 @@ PROFESSIONAL EXPERIENCE
 - 2026–present: Systems, Infrastructure & AI Consultant, Provincial Systems A.O. Work includes systems architecture, infrastructure and production support, CI/CD, performance, and AI-enabled workflows.
 - 2024–2026: Software Developer, Provincial Systems A.O. Developed and rolled out government and enterprise systems, with full-stack application, database, API, deployment, and production support work.
 - 2023–present: Freelance Full Stack Developer. Delivers custom web applications from architecture and database design through development, deployment, and maintenance.
-- Project engagements include the Budget Transaction and Control Keeper implementation (April 2026), SOLEPGEA development and consultations (February–March 2026), PRIME (December 2025), and Document Tracking Assistant presentations and implementation work (2024–2025).
+- Project engagements include the ALMA presentation at the Boardroom, Provincial Governor's Office, Capitol Site (November 2026); BudgeTRACK demonstrations and presentations to municipal representatives from all Southern Leyte municipalities in Pintuyan (July 2026); the Budget Transaction and Control Keeper implementation (April 2026); SOLEPGEA development and consultations (February–March 2026); PRIME (December 2025); and Document Tracking Assistant presentations and implementation work (2024–2025).
 - Do not claim ownership of government systems or disclose operational details beyond these public portfolio descriptions.
 
 CERTIFICATIONS

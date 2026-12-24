@@ -1,133 +1,542 @@
 %PDF-1.4
-%“Œ‹ž ReportLab Generated PDF document (opensource)
+%âãÏÓ
 1 0 obj
 <<
-/F1 2 0 R /F2 3 0 R
+/Producer (pypdf)
+/Title (Jemuel H\056 Cadayona \055 Resume)
+/Author (Jemuel H\056 Cadayona)
+/Subject (Systems\054 Infrastructure and AI Consulting)
 >>
 endobj
 2 0 obj
 <<
-/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+/Type /Pages
+/Count 2
+/Kids [ 4 0 R 12 0 R ]
 >>
 endobj
 3 0 obj
 <<
-/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+/Type /Catalog
+/Pages 2 0 R
 >>
 endobj
 4 0 obj
 <<
-/A <<
-/S /URI /Type /Action /URI (mailto:cdynjm@gmail.com)
->> /Border [ 0 0 0 ] /Rect [ 54.18898 725.3647 125.8406 735.2047 ] /Subtype /Link /Type /Annot
+/Annots [ 5 0 R 6 0 R 7 0 R ]
+/Contents 8 0 R
+/MediaBox [ 0 0 595.2756 841.8898 ]
+/Resources <<
+/Font 9 0 R
+/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Parent 2 0 R
 >>
 endobj
 5 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://jemcdyn.vercel.app/)
->> /Border [ 0 0 0 ] /Rect [ 88.82578 714.3647 159.4606 724.2047 ] /Subtype /Link /Type /Annot
+/S /URI
+/Type /Action
+/URI (mailto\072cdynjm\100gmail\056com)
+>>
+/Border [ 0 0 0 ]
+/Rect [ 54.18898 725.3647 125.8406 735.2047 ]
+/Subtype /Link
+/Type /Annot
 >>
 endobj
 6 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/cdynjm)
->> /Border [ 0 0 0 ] /Rect [ 84.26658 703.3647 152.6218 713.2047 ] /Subtype /Link /Type /Annot
+/S /URI
+/Type /Action
+/URI (https\072\057\057jemcdyn\056vercel\056app\057)
+>>
+/Border [ 0 0 0 ]
+/Rect [ 88.82578 714.3647 159.4606 724.2047 ]
+/Subtype /Link
+/Type /Annot
 >>
 endobj
 7 0 obj
 <<
-/Annots [ 4 0 R 5 0 R 6 0 R ] /Contents 14 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 13 0 R /Resources <<
-/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->> /Rotate 0 
-  /Trans <<
-
->> /Type /Page
+/A <<
+/S /URI
+/Type /Action
+/URI (https\072\057\057github\056com\057cdynjm)
+>>
+/Border [ 0 0 0 ]
+/Rect [ 84.26658 703.3647 152.6218 713.2047 ]
+/Subtype /Link
+/Type /Annot
 >>
 endobj
 8 0 obj
 <<
-/A <<
-/S /URI /Type /Action /URI (mailto:vittotomol@gmail.com)
->> /Border [ 0 0 0 ] /Rect [ 54.18898 398.1847 133.974 407.9047 ] /Subtype /Link /Type /Annot
+/Length 8739
 >>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+q
+.784314 .827451 .866667 RG
+.6 w
+n 48.18898 28.34646 m 547.0866 28.34646 l S
+BT /F1 7 Tf 8.4 TL ET
+.345098 .396078 .458824 rg
+BT 1 0 0 1 48.18898 17.00787 Tm (Jemuel H. Cadayona, Systems, Infrastructure & AI Consultant) Tj T* ET
+BT 1 0 0 1 524.9036 17.00787 Tm (Page 1) Tj T* ET
+Q
+q
+1 0 0 1 54.18898 770.2047 cm
+q
+.090196 .196078 .301961 rg
+BT 1 0 0 1 0 3 Tm /F2 23 Tf 26 TL (JEMUEL H. CADAYONA) Tj T* ET
+Q
+Q
+q
+1 0 0 1 54.18898 753.2047 cm
+q
+BT 1 0 0 1 0 2.5 Tm 14 TL /F2 11.5 Tf .184314 .419608 .568627 rg (SYSTEMS, INFRASTRUCTURE & AI CONSULTANT) Tj T* ET
+Q
+Q
+q
+1 0 0 1 54.18898 702.2047 cm
+q
+BT 1 0 0 1 0 35.8 Tm 11 TL /F1 8.2 Tf .345098 .396078 .458824 rg (Bontoc, Southern Leyte, Philippines) Tj  T* .184314 .419608 .568627 rg (cdynjm@gmail.com) Tj .345098 .396078 .458824 rg (, +63 927 502 1810) Tj  T* (Portfolio: ) Tj .184314 .419608 .568627 rg (jemcdyn.vercel.app) Tj .345098 .396078 .458824 rg  T* (GitHub: ) Tj .184314 .419608 .568627 rg (github.com/cdynjm) Tj T* ET
+Q
+Q
+q
+1 0 0 1 54.18898 690.2047 cm
+Q
+q
+1 0 0 1 54.18898 673.2047 cm
+q
+.090196 .196078 .301961 rg
+BT 1 0 0 1 0 2.5 Tm /F2 10.5 Tf 13 TL (PROFESSIONAL SUMMARY) Tj T* ET
+Q
+Q
+q
+1 0 0 1 54.18898 668.5047 cm
+q
+.7 w
+1 J
+.784314 .827451 .866667 RG
+n 0 0 m 486.8976 0 l S
+Q
+Q
+q
+1 0 0 1 54.18898 625.7047 cm
+q
+BT 1 0 0 1 0 28.4 Tm 12.6 TL /F1 9.4 Tf .12549 .156863 .2 rg (Systems, Infrastructure & AI Consultant with experience designing, delivering, and supporting government, business,) Tj T* (and association platforms. Combines full-stack engineering, data and API architecture, infrastructure automation,) Tj T* (production support, and AI-enabled workflows to turn operational requirements into dependable digital systems.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 54.18898 619.7047 cm
+Q
+q
+1 0 0 1 54.18898 602.7047 cm
+q
+.090196 .196078 .301961 rg
+BT 1 0 0 1 0 2.5 Tm /F2 10.5 Tf 13 TL (TECHNICAL SKILLS) Tj T* ET
+Q
+Q
+q
+1 0 0 1 54.18898 598.0047 cm
+q
+.7 w
+1 J
+.784314 .827451 .866667 RG
+n 0 0 m 486.8976 0 l S
+Q
+Q
+q
+1 0 0 1 54.18898 570.6047 cm
+q
+BT 1 0 0 1 0 13.7 Tm 11.2 TL /F2 8.7 Tf .12549 .156863 .2 rg (Systems and delivery:) Tj /F1 8.7 Tf ( System architecture, database and API design, CI/CD, performance improvement, and production) Tj T* (support) Tj T* ET
+Q
+Q
+q
+1 0 0 1 54.18898 546.0047 cm
+q
+BT 1 0 0 1 0 13.7 Tm 11.2 TL /F2 8.7 Tf .12549 .156863 .2 rg (Application engineering:) Tj /F1 8.7 Tf ( Next.js, React, TypeScript, Vue.js, Laravel, PHP, Node.js, Inertia.js, Livewire, Tailwind CSS,) Tj T* (shadcn/ui, Lucide, Expo) Tj T* ET
+Q
+Q
+q
+1 0 0 1 54.18898 532.6047 cm
+q
+BT 1 0 0 1 0 2.5 Tm 11.2 TL /F2 8.7 Tf .12549 .156863 .2 rg (Data and APIs:) Tj /F1 8.7 Tf ( MySQL, MariaDB, PostgreSQL, Prisma, Drizzle ORM, tRPC, Hono, and GraphQL) Tj T* ET
+Q
+Q
+q
+1 0 0 1 54.18898 508.0047 cm
+q
+BT 1 0 0 1 0 13.7 Tm 11.2 TL /F2 8.7 Tf .12549 .156863 .2 rg (Infrastructure and AI:) Tj /F1 8.7 Tf ( Docker, GitHub Actions, Cloud Hosting / VPS Hosting, AI agents and connected workflows,) Tj T* (Codex, Antigravity, and T3 Code) Tj T* ET
+Q
+Q
+q
+1 0 0 1 54.18898 501.8047 cm
+Q
+q
+1 0 0 1 54.18898 484.8047 cm
+q
+.090196 .196078 .301961 rg
+BT 1 0 0 1 0 2.5 Tm /F2 10.5 Tf 13 TL (PROFESSIONAL EXPERIENCE) Tj T* ET
+Q
+Q
+q
+1 0 0 1 54.18898 480.1047 cm
+q
+.7 w
+1 J
+.784314 .827451 .866667 RG
+n 0 0 m 486.8976 0 l S
+Q
+Q
+q
+1 0 0 1 54.18898 463.6047 cm
+q
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 0 0 cm
+q
+BT 1 0 0 1 0 2.25 Tm 11.5 TL /F2 9.25 Tf .12549 .156863 .2 rg (Systems, Infrastructure & AI Consultant) Tj T* ET
+Q
+Q
+q
+1 0 0 1 398.8976 1.5 cm
+q
+.184314 .419608 .568627 rg
+BT 1 0 0 1 0 1.8 Tm /F2 8.2 Tf 10 TL 44.3958 0 Td (2026 - Present) Tj T* -44.3958 0 Td ET
+Q
+Q
+q
+Q
+Q
+Q
+q
+1 0 0 1 54.18898 453.6047 cm
+q
+.345098 .396078 .458824 rg
+BT 1 0 0 1 0 1.8 Tm /F1 8.2 Tf 10 TL (Provincial Systems A.O., Remote) Tj T* ET
+Q
+Q
+q
+1 0 0 1 54.18898 429.4047 cm
+q
+BT 1 0 0 1 10 13.6 Tm -8 0 Td 11.1 TL /F2 8.6 Tf .184314 .419608 .568627 rg (-) Tj /F1 8.6 Tf .12549 .156863 .2 rg ( Lead systems architecture and delivery for government and enterprise platforms, including operational, financial, document,) Tj T* 8 0 Td (inventory, and portal workflows.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 54.18898 416.6047 cm
+q
+BT 1 0 0 1 10 2.5 Tm -8 0 Td 11.1 TL /F2 8.6 Tf .184314 .419608 .568627 rg (-) Tj /F1 8.6 Tf .12549 .156863 .2 rg ( Guide infrastructure, CI/CD, cloud and production support, performance work, and system reliability.) Tj T* 8 0 Td ET
+Q
+Q
+q
+1 0 0 1 54.18898 403.8047 cm
+q
+BT 1 0 0 1 10 2.5 Tm -8 0 Td 11.1 TL /F2 8.6 Tf .184314 .419608 .568627 rg (-) Tj /F1 8.6 Tf .12549 .156863 .2 rg ( Develop AI-enabled experiences and connected agent workflows, including AIWMS and the SLGOVHUB portal assistant.) Tj T* 8 0 Td ET
+Q
+Q
+q
+1 0 0 1 54.18898 398.1047 cm
+Q
+q
+1 0 0 1 54.18898 386.6047 cm
+q
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 0 0 cm
+q
+.12549 .156863 .2 rg
+BT 1 0 0 1 0 2.25 Tm /F2 9.25 Tf 11.5 TL (Software Developer) Tj T* ET
+Q
+Q
+q
+1 0 0 1 398.8976 1.5 cm
+q
+.184314 .419608 .568627 rg
+BT 1 0 0 1 0 1.8 Tm /F2 8.2 Tf 10 TL 56.2366 0 Td (2024 - 2026) Tj T* -56.2366 0 Td ET
+Q
+Q
+q
+Q
+Q
+Q
+q
+1 0 0 1 54.18898 376.6047 cm
+q
+.345098 .396078 .458824 rg
+BT 1 0 0 1 0 1.8 Tm /F1 8.2 Tf 10 TL (Provincial Systems A.O., Remote) Tj T* ET
+Q
+Q
+q
+1 0 0 1 54.18898 352.4047 cm
+q
+BT 1 0 0 1 10 13.6 Tm -8 0 Td 11.1 TL /F2 8.6 Tf .184314 .419608 .568627 rg (-) Tj /F1 8.6 Tf .12549 .156863 .2 rg ( Developed and rolled out government and enterprise systems for operational, financial, document, association, inventory, and) Tj T* 8 0 Td (portal workflows.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 54.18898 328.5047 cm
+q
+BT 1 0 0 1 10 13.6 Tm -8 0 Td 11.1 TL /F2 8.6 Tf .184314 .419608 .568627 rg (-) Tj /F1 8.6 Tf .12549 .156863 .2 rg ( Built full-stack products with Next.js, React, TypeScript, Laravel, PHP, and Node.js, including database and API design across) Tj T* 8 0 Td (MySQL, MariaDB, and PostgreSQL.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 54.18898 315.7047 cm
+q
+BT 1 0 0 1 10 2.5 Tm -8 0 Td 11.1 TL /F2 8.6 Tf .184314 .419608 .568627 rg (-) Tj /F1 8.6 Tf .12549 .156863 .2 rg ( Supported user orientations, production deployments, CI/CD, and ongoing system maintenance.) Tj T* 8 0 Td ET
+Q
+Q
+q
+1 0 0 1 54.18898 310.0047 cm
+Q
+q
+1 0 0 1 54.18898 298.5047 cm
+q
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 0 0 cm
+q
+.12549 .156863 .2 rg
+BT 1 0 0 1 0 2.25 Tm /F2 9.25 Tf 11.5 TL (Freelance Full-Stack Developer) Tj T* ET
+Q
+Q
+q
+1 0 0 1 398.8976 1.5 cm
+q
+.184314 .419608 .568627 rg
+BT 1 0 0 1 0 1.8 Tm /F2 8.2 Tf 10 TL 44.3958 0 Td (2023 - Present) Tj T* -44.3958 0 Td ET
+Q
+Q
+q
+Q
+Q
+Q
+q
+1 0 0 1 54.18898 288.5047 cm
+q
+.345098 .396078 .458824 rg
+BT 1 0 0 1 0 1.8 Tm /F1 8.2 Tf 10 TL (Freelance, Remote) Tj T* ET
+Q
+Q
+q
+1 0 0 1 54.18898 264.3047 cm
+q
+BT 1 0 0 1 10 13.6 Tm -8 0 Td 11.1 TL /F2 8.6 Tf .184314 .419608 .568627 rg (-) Tj /F1 8.6 Tf .12549 .156863 .2 rg ( Deliver custom applications from system planning and database design through development, deployment, maintenance, and) Tj T* 8 0 Td (feature improvements.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 54.18898 240.4047 cm
+q
+BT 1 0 0 1 10 13.6 Tm -8 0 Td 11.1 TL /F2 8.6 Tf .184314 .419608 .568627 rg (-) Tj /F1 8.6 Tf .12549 .156863 .2 rg ( Build responsive web platforms with Laravel, Next.js, React, TypeScript, Prisma, and MySQL, adapting the stack to each) Tj T* 8 0 Td (project's requirements.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 54.18898 234.7047 cm
+Q
+q
+1 0 0 1 54.18898 223.2047 cm
+q
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 0 0 cm
+q
+.12549 .156863 .2 rg
+BT 1 0 0 1 0 2.25 Tm /F2 9.25 Tf 11.5 TL (System Developer, On-the-Job Training) Tj T* ET
+Q
+Q
+q
+1 0 0 1 398.8976 1.5 cm
+q
+.184314 .419608 .568627 rg
+BT 1 0 0 1 0 1.8 Tm /F2 8.2 Tf 10 TL 17.9672 0 Td (February - June 2023) Tj T* -17.9672 0 Td ET
+Q
+Q
+q
+Q
+Q
+Q
+q
+1 0 0 1 54.18898 213.2047 cm
+q
+.345098 .396078 .458824 rg
+BT 1 0 0 1 0 1.8 Tm /F1 8.2 Tf 10 TL (FCSIT Building, Southern Leyte State University, Main Campus) Tj T* ET
+Q
+Q
+q
+1 0 0 1 54.18898 189.0047 cm
+q
+BT 1 0 0 1 10 13.6 Tm -8 0 Td 11.1 TL /F2 8.6 Tf .184314 .419608 .568627 rg (-) Tj /F1 8.6 Tf .12549 .156863 .2 rg ( Built an online Capstone Project Repository and an internal QA File Management System; also developed a Graduate Studies) Tj T* 8 0 Td (Profiling Management System for a freelance client.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 54.18898 183.3047 cm
+Q
+q
+1 0 0 1 54.18898 179.3047 cm
+Q
+q
+1 0 0 1 54.18898 162.3047 cm
+q
+.090196 .196078 .301961 rg
+BT 1 0 0 1 0 2.5 Tm /F2 10.5 Tf 13 TL (EDUCATION) Tj T* ET
+Q
+Q
+q
+1 0 0 1 54.18898 157.6047 cm
+q
+.7 w
+1 J
+.784314 .827451 .866667 RG
+n 0 0 m 486.8976 0 l S
+Q
+Q
+q
+1 0 0 1 54.18898 114.8047 cm
+q
+BT 1 0 0 1 0 28.4 Tm 12.6 TL /F2 9.4 Tf .12549 .156863 .2 rg (Bachelor of Science in Information Technology) Tj /F1 9.4 Tf  T* (Southern Leyte State University, Main Campus) Tj  T* (Graduated 2023, Cum Laude) Tj T* ET
+Q
+Q
+ 
+
+endstream
 endobj
 9 0 obj
 <<
-/A <<
-/S /URI /Type /Action /URI (mailto:czaguasa@gmail.com)
->> /Border [ 0 0 0 ] /Rect [ 303.6378 408.6847 383.4309 418.4047 ] /Subtype /Link /Type /Annot
+/F1 10 0 R
+/F2 11 0 R
 >>
 endobj
 10 0 obj
 <<
-/Annots [ 8 0 R 9 0 R ] /Contents 15 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 13 0 R /Resources <<
-/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->> /Rotate 0 
-  /Trans <<
-
->> /Type /Page
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
 >>
 endobj
 11 0 obj
 <<
-/PageMode /UseNone /Pages 13 0 R /Type /Catalog
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+/Name /F2
+/Subtype /Type1
+/Type /Font
 >>
 endobj
 12 0 obj
 <<
-/Author (Jemuel H. Cadayona) /CreationDate (D:20261225071920+08'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20261225071920+08'00') /Producer (ReportLab PDF Library - \(opensource\)) 
-  /Subject (Systems, Infrastructure and AI Consulting) /Title (Jemuel H. Cadayona - Resume) /Trapped /False
+/Annots [ 13 0 R 14 0 R ]
+/Contents 15 0 R
+/MediaBox [ 0 0 595.2756 841.8898 ]
+/Resources <<
+/Font 16 0 R
+/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Parent 2 0 R
 >>
 endobj
 13 0 obj
 <<
-/Count 2 /Kids [ 7 0 R 10 0 R ] /Type /Pages
+/A <<
+/S /URI
+/Type /Action
+/URI (mailto\072vittotomol\100gmail\056com)
+>>
+/Border [ 0 0 0 ]
+/Rect [ 54.18898 343.7847 133.974 353.5047 ]
+/Subtype /Link
+/Type /Annot
 >>
 endobj
 14 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 2799
+/A <<
+/S /URI
+/Type /Action
+/URI (mailto\072czaguasa\100gmail\056com)
 >>
-stream
-Gb!#]>C3-d&UjDWW2E$T,g7:9H&4)q[N*td"l<c2gX),Q!6oO%O7q2'\j6VD]!1K<4#>c,fr1UE:7jRIeL2R#Ims;-,(L%;cE@pY<,h#nk`QGD"@hh4DeG5El^FQ#A?2#6./7N957;)TB9ES)B//VYUtBkJ#1]"rh:,/T^sFZ)`g*$/+ZO,"'oO$9CE'e!OR[Kcl^P26T=SIcWXe9Fhk3r?elEK41+pJ"7*rK@;*dRZO^L_-Z=5QQK!WU?)J*1ka7GO+H!5H<O](r^%)su3EE7`QM=\K5qZ?3C\H`R"L8mmp=YmP39Z_m<d^\<LOf<9H/'fb>Q;h"r&5`q-gm=;?$'J2?V=?d8SZlYO\:sN)'i^1QU7*'fcL'i`Bf$EQ%5%lm*ps8;f([oX["eN2,H>9n1Q&u<)cIH"AWGVIgT,BSd7_Ba:";Q`U#UN?gsM[F5i,km#*(cl)S/_N;$H$u^%4(##PW*Da(4k)A""Ro_DA%\9L3+n&ftWgF=p[c1Cn\u(&=#i0hgd\Vd5ZBK.oiZ+JtQGML0Is5gNfV0@@NM&ICeGA!+:cR,K[q_pk??[i7)3BIe+?V__mu5%e<>IY%&M7h!/ZLte60dF=qb7$?VqBjp!^aDZt!(=-=jq6G8-+e=rST&(]u^EN(F"d\j0fNf(b:eiVlVeC\@e(MXhaDo3jm0PaJGB\\mQPOJ-[Ua3eYY]lb\36]eZ$8Zi!b+cFh_O^4Y!n,;Y8WRH+GYV\+]VOa>a)SA0C^Sk%D@fEHk/&!#)iCn-UdH]]*7hR6IUJ)*X/0J_'0BK72LF_"!i`uS]!^&7?Se>n8DD_r$%/7S9Nr&a>iFjmM`kN?VIbaGlc"h(./]IA7lfl-n$Wmk,VosKOHOWM>%`u]YI1*+eRg`=;srS5Z2M<jA^B\KjZtT;WKAA"u_d2Pkk)32d1K2\ipu*BM>!blGG,F^Wo4?RR,4!*u"gpi5Kb.#V#_S#ZAeibKq@anS(="TAL$*JDA.5=c'91Jh]m4hU290:n=[088NK,]X]*p3NN0CSkP['/fK-WMp9Qm[=O%RgeVZRPH7Z3\a5Wi_3V0dU_[0<Z#fSr#dG(^EGMI%_E7,C`-NaJXiXQu]aMaJq=(Zt8-7(6_NQ*uO@\8Ba`"nB_lK5@'u*oPXIBZLhZpq>8]&7nZ`9-GHSDt-hfJ#co7'5dLJbR^KK<EX,l%8?"VkB=84pVD&8TnBZjZWP0/&ArMHN]s-&D),_!uKN:;$jf`R&T_$(!6#n&=HYJ4g8'n8[FNHbrD)VG"ih"g%qtRX0c8lgCGu7$e>`an>^U[rNN;?+;+n5V=]DG*_6JP_tCJ1rpm-i\&^<pYR^a+(f_&aCit1(N*>[7<P/aAGJ3!&X7,3Y`7O;nP[j07!HbcY;GW5=fl*T31KFd?YSdVBo'D"O:i(V)htH`GKN:><sS(N\b^:b*fFN%TVcOCp3qgNq2T[;H*BOX"o5/$aOPfjeHR-bZB(u[DX6tI+("Y2s.,0^j3dgEFP9[LQ6kW?MPP-)%K=Q1lS:"G)9F',[@W:7Z-%DL7U;pNYpNOZ>^L+iE"FB+CPW7Z>:^pYfHBT-6J6pVr%A:?RJX)OfS:A'Y&JgQW%q*p4\SY?d>]*YX[TWrNs@s/RNT)/r#-V+gE(O8=<`>6H^o%<ot`n>OLX:>/8mh(?,[:kT0=Yi+A?[]=%.mkWGI7)4>f:p)TlG/hKPJqLqdh?[d)sTM$5GhNL!@fLS$Ct:bV(1^#L]5(D]4'&0">D(Zn"W"B&?VR9,3U]#JBra$KV40=/"u&RJZRfiiQ&1g@P#mOobVXU.30cKbN^i(fnJ2]/.5g[/lfe"ntW%j#iCEgN=jMAnjQEPBXudLL.bi/k@$G^]i:QP@%>Q8H5Bc(qUK?prOZPaM`B#35a=3FY!Dgu(l/++CnK\l_l6-]K8/o$e^!Y#icN_P>fH]C^=i+T"U=.F)_FmPo$S^Cnc-$:1,0T_'/"UhZd;O^9')QRd$W]3?d\l`Oifs&Ze4)<tl#mWr554\/_sF+Y5'&X?Y&1tU`Nin>BeGpYDFF]WhfK[OUMo-!*m&A0EC0Q3O,<2,hH-Q:%FTC&n=_d&6d)pLAs/ctQ@Q=[ZFmLBt@qPa^X2M`gfNda/cXIZX0+V+rEZn\`33N:#R7`Fq4'!dc^+K8!Q&!t6C`dt0_<^[#M/nZO0"1jHi\pR2<eUE^,+0Ndg.A`^dd8ui_NZd1kB_7ef=F5OEXP-mVS*uX,)QWSKXIAACB+)%ZH,2#:S4,\$k:NXF.:0";NBM4(:J&_nH*%gH7c_aW'oOC;.@<s^ng8:dc/dM-a`C'B'Ab^(C*Up%/q8%Qj0FUINFiJ@L.K03IGPA<V)Hs%HVC6e7kl"@8mR9L&omcl]>.>:Es?mTnkD\KfaDtgJ'GFIF5%h9l,V+c<OMWHio:uqP'sb!FQ"D2+WS1"p'bhrZpK.(:ko`XlC4)C_1"hFdt6MjfRqp&VS$WEci/5p93\?WZLu6#h.ecg`brmnnX<n`m2_j_j3OWjkC+`fZL/8s(m69rZI?0Xm/I!J^5q];8;q[N$kW:Z8Pm7mQYDiqQt$H?d'*ll3JAuo#,V6oa5[0&JrjHc0hu/Oq(.Br:EX)ceiLg_<IXf/(IUNCN=pZg$)+mi%]YnmDk8:Z=+W3=/tu[nH]/_SWRtB[)"oVeqBm&GC88/Ks!2T+q(s)$j+mLIc5Tf*r;#;aLPhhpTC_fj2,oXO27u1/`N@/RD[qe/^(J:G(rtWP6M,a[op.<?fj[r;Z[/E,'`Q",<PD_@=QKq8^qR+1YY5aL%[#`:J%DAP*r~>endstream
+/Border [ 0 0 0 ]
+/Rect [ 303.6378 354.2847 383.4309 364.0047 ]
+/Subtype /Link
+/Type /Annot
+>>
 endobj
 15 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 2004
+/Filter [ /ASCII85Decode /FlateDecode ]
+/Length 2179
 >>
 stream
-Gb!$GD0MF>'Z]+o;qtH$gc^Ano&RD?8eP'>XO-\5jTqVi",rcgP"j8Opq6c]`2ZOX\m:M`J2f?(J+LEN(nfom;>uV3J;Xuq>T.";&2(f'1^h/,pu0nm1X5ToSmd34RBC*?G]`GqL&'8ek.p"[%[O"1T%E_PoX(4O=:SkL>HXj`aR-ALK!W^->]g^`\H`VKFe#W-qMt"'dBYp][",@0"Cq&!c!:`_)2I/p)0Bb0<mVP`2&MLD4L(Du+a=W_Atf[nI*%5,]SL+7.JsC&0aq2;MH#aDrXRmo&H8ApTQM4.['[R(F.V9$7TL5Ier9>oVO:n1T$6SkR]0LD&j7qa[@71f<q#?DhZ;!Sf\KIJN?,WR0K!&t`1'C5$sfFa%eUOJ:>eqG@H`app`+td1k<ES&^9CH2g?'$h9OnAHf>-gKM-2)ai,8Xi9&[pkN*<oDMY'5IFl:GC2XWbDtf?+]me-W6Q,#8_p1EX&B8[lCV&?2;)I5V(^?uJD,aP_C>9F^D4\jI^lXoMG`M#40BepmQ7?l3K2(+cj$=.>JS(4c?o+leZSRtB#MSV,%L`]d1*UE@'1s;o9M(6WaCm27+@IE<J3Xh72<-I6=$X*7b+:#8ZlDillSOHS9MfS3ong![P,ctnL5=;<OcZh1Oc8=:XkkC1=h^SLABT;_;_LN7X!j_)VRPOO4P5:,L:/ITP`QSR7YB<OV81ZH=*R=_S-i<dLk7%'(RC!^rDFnV7D'"$o^OQ<,cq%nq#ar8r+R7jn)H2ubrmY+(Ic!2iI!>,]8'bhV$)sYXAW"6khg0EUP:J&<CE-E:+F2Perj:96mBYYk'FWGCq34`.UE-LG;\EfJ;nHa!W3%pE1c&X/1O7f<Fd@&\KI$oVTtr`L$"Nfqdmnk"[".&%c5OX,8Sb^T>(EXB_CK2SA*AXX!b_7\=NE$.t;KE'7upW-)>1Za_8,U>hgW@'NW.sN$0`]\`Cl,fEAYec07!GS(O#^P&Km)Jer%=(T*$rQ5R]7VYfEhcuaP^a+R%p%geRkj&76ZX>)D-jK]tpdn#I6LfBUJ.deTeQfk\NK@6B;6M"9hV;pd;Q3Mr_ea:EC%i<9mJFYEWUhG/oVc7LZmtcXN$KM76_g$Aqd0GR5B$nlu.T)kM'];"U^Ohb_SQaMR,`D)'8]p*XPn=Y9'A^+rGikZW66nQ+i`3iMqkk4UBCkZChldsj%/C%t.f*N^5Ali^S)b*/^-W5SOVN594Kh<+ZT#.)Vg/!1\8Lq6/[!Ro.HM.uftLFQX:jW1)<(=s-(S)uWiCpjO@dZ@74;%c;MJU%=[Bh1jbl.M_,$6.!gIR]T_8l2*j=CEr4H?LjA3c;rV:*9*a`2Kn1P3ahZhb?:\4S'2TW=DbrMGdWnmXr'&8p'.@@^2lqu%F)k&P=@.r<?Vjj'[;illL'ra/tP*1VW+^2;(Ngr/B[HWe_1HiuD0qakT_$bjWjW+.d*o.iG4/*6B`TRt&?'A9r'31#'G!3J@0.KIcA^._;+okih,i5m00uY2)aA!fCmK-DS@]$f9G:\_.V8e@J$I#+/TQ^OE@CEi.,bj+N7V,;of\1])%[ds4;Jhh#^6]JDWg5n)f<)l,KD?`P_X^IJfA@a')OlHW]HMR"e,pC<8X-$<3>BM#i&%=R;q^HgTBiYuN-SmeH\HUGe\!NfPpU,\5RNGp&r'qVR2j+W,3_&bkn2:FgOS-F!)$kc-g$fTo`1apkg*]*?i"jDh9^X;DR&PODtERA9<[fk6D7_7?.i2kda^tmbiXWIekkBGL$E&_"Bnr7$e%):[?$0/$uW!l"GA=9BhM1^1^0f+.fZ]\hRJ!!2PP!(AU3g7Or/QC]'uZoG00l^Q:cG1]R7Os:E$B8i9Dd7%MSJP[_rGFYVbe9'JReE@p\l%9TmPa5?A^o;CuA2_/2*4^1LN>Vd.p3"16\/qQBr]r(=2j,r!,X0MMjYO[ZRBBeTiW^u[6eLPV#P]1?OMOckUD"h*bKqB6X%=0a<3+@eu807VsI?Y<Rm9`~>endstream
+Gb!$Hhfmd4'Z],&=59]*gEE_:Ch)<k#Y@R\U"F5.*ec2%(>EjU3>jpUj*,'e0a)1<ZZRN@!?=])rTJTX.2J<GD3_l2']:a"GLmU42M?.U*5d>H"G?41l^?/jS[RX1iS,Bn[ID_aY7=6Ec3t5TcSBHe_t*c/&%6D`*RF6u"kVuU-B?kd9-?2uh5-lbin*q?!Nq:.NHWo048A*N^2H(U(4(S?HIDXB(9WV6E01j[mq>nO"E"\4PF*nH7Tp?SV4sr*_(_>d,*aQ#<<rpr6#R$WT#i0R,ZDHCp]lJel6g9#`jHh^CUUqDgJ#\?K&)ga&]rO$SCNgG]!c%::'ZUs(sm9g!D(f.RTA#B_ckaLefV"7]1oL==$OX8CE"g'^W.@0CNemW?o7)&K.@4V&&Q.BJDQ&3QqZu;n1&grT>'3/iWG6p95YfMK0*hah6C83asBs@&C9jX*=kBu]fia:gI@e#oc&'Wg+ZkQG2_J80STta0\rmiU'[I.Z;=h?UUJn.j6"Esoh:AML:gd;pZrC\K(FoK;D#%tYjFJWI*mT#@+aQp=:M=_4R\9L4_&^,3V3Zt;kdq6,>+OUN(Ja:884ro-RFs[5TktIk<cFi!Ar%7^8)I+E]D24KLJ9`<*N"F')[S3qJ@!8,\YC9Uc`.E$_2(8\&m-cY@np/Z8VR/l]D)oMQ")UI<[scp7RqKm4=/48^M!)39NC)Sl8MF.?OlcGp+@=ZLhFiErkoK_/`8_"`s>+(3#R=!*T#KQap5dA,'ng[V^+]$f>M-05*?4p##5s=8l%t8J5>YWWi%@S7\]CN+s)i3QjsI=O=H$o7SOQ=M`3?S&"3.(/al3?tRH`:(,_)IFs1ei@<V1\18U8V5J&`8ru`089<8KUIU=+R>]+2_Oi,:1\C_iV\]r+l.Vb:!3<O(H=gL8C4t-$?l%OY#*YOmhIn8_7oN&O>I$h73ho#*YT/?3E=l[dMg2*%Rh`!^2PV.\1UW*W#q+C1mi-L[Ape0YpgKS!pgq*6?3*d_(Csd9jRC*@.VbS*O^X6#R3GQEWJj;m>YV#g'N=h+G[A+VI-Hpq//ZXgjHcBMSm!$<7Q:(6Da.MKcN;h@n0LBdb;c>6/+l.Ab]FtoTK's'#Dt]IbV4sX``IuueYN;M;t(`>3R4TmrBTo:EP`?kp8O"4TUG"%ouEANc3hZK.cm.Q@s:^#Skl6$nR0+Hcnj/aVH*9))LbdE):utP#2'&4PXH;bM2JAY[@Y'h>s$$CGK"^*I;3bm?Atk>8Bgh)6FL:Uf2<e6BgXq@b#MLX#p>G!Mi(?,>GMtN5-fcj(YTZ]XFljs^&aJ_etD^H^`K]4Gl2p%d+)M\r&gAG%_'?FgCaF<_7//Af5DW-J(Ot9Y%r7eFAoU%5@-;kcr5%4#MZW!^!9+o\dG;fh'?\hTG$1G'+kVtdoJ9%hiqHf`Qo1bb?W]:L-/!#6mbUd-i(QM,9iVjdZ0X=?aNRtcKRUS[&;>3ZGj7j3%)-<G=Ah82ZB^e5dMb;Ykl56?dQD?@@8U2Ql-XjjaT,s!Bs?eF2:f23^?kZ/7LV2Qst<2cYLk`h1jA*[l/&GZib%/a2)BK2;;VENO+brfUcD%=E8))L+)(;,B%KkQ'HQDaXpumE779#_51si+1o.kgV"U3l?"#`4>EM\F=%?H\b?0F6pqQ@fNurQRUCT)@GS=jh$)>!"^_Wa9(9,Y<Jam8?AAWuOMTqA<&^CI%b_)df>UqaOZr7[`aBW>)&67\2Tp[sOPRf?jo=V*BiKk1G7WFlf>?(</ZZ$m'hp8cD53KMc1C?8bkG(6B_9FBH8?L$W6[PgPtF2)nX;iS@qcg@$]3?BDW"LS9P[jV-"`]4ldL]0I2Ys)..0]+E"!im`Y#VD9OF=J*!'ocO.Ss)VY@9c8G@%L(^7gn'W-NK_0#1?5BoWijd=VKH3i>Mlp`B[b<K&dQ2gJ19*=PW?QL.RXVV=%_-%)OZ@"5tl`er(1PM7mNlj[TaA\Zee5T2lE6_f);`fcZ=#;9kPo"?fM;dn>$,"F9CT3P"bKH5]Yr$Er!a!tSZ-Ue/YlGUSS_dR4-%8#GR$TsMPE`N;[m`nk@RN=A\BVJ22&s[2[4Ak9J@=3%pJ!pMIhAb?#kYEY-4,5B11P[!#,C)i>k`kZM"jNLMe'\;$)s:sEf=VXGHlu',)_%DEeMBOnf,mR!R[qUVu~>
+endstream
+endobj
+16 0 obj
+<<
+/F1 17 0 R
+/F2 18 0 R
+>>
+endobj
+17 0 obj
+<<
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+18 0 obj
+<<
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+/Name /F2
+/Subtype /Type1
+/Type /Font
+>>
 endobj
 xref
-0 16
+0 19
 0000000000 65535 f 
-0000000061 00000 n 
-0000000102 00000 n 
-0000000209 00000 n 
-0000000321 00000 n 
-0000000496 00000 n 
-0000000675 00000 n 
-0000000852 00000 n 
-0000001087 00000 n 
-0000001265 00000 n 
-0000001442 00000 n 
-0000001672 00000 n 
-0000001742 00000 n 
-0000002068 00000 n 
-0000002135 00000 n 
-0000005026 00000 n 
+0000000015 00000 n 
+0000000185 00000 n 
+0000000251 00000 n 
+0000000300 00000 n 
+0000000529 00000 n 
+0000000713 00000 n 
+0000000910 00000 n 
+0000001102 00000 n 
+0000009893 00000 n 
+0000009936 00000 n 
+0000010044 00000 n 
+0000010157 00000 n 
+0000010385 00000 n 
+0000010573 00000 n 
+0000010760 00000 n 
+0000013032 00000 n 
+0000013076 00000 n 
+0000013184 00000 n 
 trailer
 <<
-/ID 
-[<6d016a722986f54c64db9fe3becc56c7><6d016a722986f54c64db9fe3becc56c7>]
-% ReportLab generated PDF document -- digest (opensource)
-
-/Info 12 0 R
-/Root 11 0 R
-/Size 16
+/Size 19
+/Root 3 0 R
+/Info 1 0 R
 >>
 startxref
-7122
+13297
 %%EOF

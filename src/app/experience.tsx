@@ -27,8 +27,7 @@ const EXPERIENCES = [
       "PostgreSQL",
       "Docker",
       "GitHub Actions",
-      "PowerShell",
-      "Oracle Cloud",
+      "Cloud Hosting / VPS Hosting",
       "AI Workflows",
     ],
     achievements: [
@@ -97,6 +96,20 @@ const EXPERIENCES = [
 ];
 
 const OTHERS = [
+  {
+    period: "November 2026",
+    title: "Presentation of the Automated Leave Management Assistant (ALMA)",
+    location: "Boardroom, Provincial Governor's Office, Capitol Site",
+    description:
+      "Presented the Automated Leave Management Assistant (ALMA), demonstrating its employee leave application, approval, and credit monitoring workflows.",
+  },
+  {
+    period: "July 2026",
+    title: "BudgeTRACK Demonstrations and Presentations to Southern Leyte Municipalities",
+    location: "Pintuyan, Southern Leyte",
+    description:
+      "Presented and demonstrated BudgeTRACK in Pintuyan to representatives from all municipalities of Southern Leyte, showcasing budget allocation, expenditure monitoring, and financial reporting workflows.",
+  },
   {
     period: "April 2026",
     title: "Implementation of the Budget Transaction and Control Keeper System",
