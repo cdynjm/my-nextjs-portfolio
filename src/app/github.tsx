@@ -15,6 +15,47 @@ import { FaGithub } from "react-icons/fa";
 
 const USERNAME = "cdynjm";
 const PROFILE_URL = `https://github.com/${USERNAME}`;
+const FALLBACK_AVATAR_URL = "/image/me.png";
+
+function trustedGitHubUrl(value: string | null | undefined, fallback: string) {
+  if (!value) return fallback;
+
+  try {
+    const url = new URL(value);
+    if (
+      url.protocol === "https:" &&
+      url.hostname === "github.com" &&
+      !url.username &&
+      !url.password
+    ) {
+      return url.toString();
+    }
+  } catch {
+    // Ignore malformed URLs returned by the public API.
+  }
+
+  return fallback;
+}
+
+function trustedAvatarUrl(value: string | null | undefined) {
+  if (!value) return FALLBACK_AVATAR_URL;
+
+  try {
+    const url = new URL(value);
+    if (
+      url.protocol === "https:" &&
+      url.hostname === "avatars.githubusercontent.com" &&
+      !url.username &&
+      !url.password
+    ) {
+      return url.toString();
+    }
+  } catch {
+    // Ignore malformed URLs returned by the public API.
+  }
+
+  return FALLBACK_AVATAR_URL;
+}
 
 type GitHubProfile = {
   login: string;
@@ -165,15 +206,11 @@ function useGitHubLanguages(
   >({});
 
   useEffect(() => {
-    if (!repositories?.length) {
-      setLanguagesByRepository({});
-      return;
-    }
+    if (!repositories?.length) return;
 
     const controller = new AbortController();
     let active = true;
     const timeout = window.setTimeout(() => controller.abort(), 10_000);
-    setLanguagesByRepository({});
 
     Promise.all(
       repositories.map(async (repository) => {
@@ -353,7 +390,7 @@ export default function GitHub() {
             <div>
               <div className="flex items-start gap-4">
                 <Image
-                  src={profile?.avatar_url ?? `https://github.com/${USERNAME}.png`}
+                  src={trustedAvatarUrl(profile?.avatar_url)}
                   alt={`${profile?.name ?? USERNAME} GitHub avatar`}
                   width={80}
                   height={80}
@@ -365,7 +402,7 @@ export default function GitHub() {
                     {profile?.name ?? "Jemuel Cadayona"}
                   </p>
                   <a
-                    href={profile?.html_url ?? PROFILE_URL}
+                    href={trustedGitHubUrl(profile?.html_url, PROFILE_URL)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="mt-1 inline-flex items-center gap-1 text-sm text-gray-400 transition hover:text-gray-200"
@@ -506,7 +543,7 @@ export default function GitHub() {
                 return (
                   <a
                     key={repository.id}
-                    href={repository.html_url}
+                    href={trustedGitHubUrl(repository.html_url, PROFILE_URL)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="group flex min-h-52 flex-col rounded-2xl border border-gray-200/80 bg-surface p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-gray-400 hover:shadow-xl hover:shadow-gray-900/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900"

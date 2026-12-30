@@ -76,11 +76,17 @@ async function requestAnswer(
         ),
         signal,
       });
-      const data = (await response.json()) as ChatResponse;
 
-      if (!response.ok || !data.response?.trim()) {
-        throw new Error(`AI request failed with status ${response.status}`);
+      if (!response.ok) {
+        lastError = new Error(`AI request failed with status ${response.status}`);
+        if (response.status >= 400 && response.status < 500 && response.status !== 408) {
+          break;
+        }
+        throw lastError;
       }
+
+      const data = (await response.json()) as ChatResponse;
+      if (!data.response?.trim()) throw new Error("AI response unavailable");
 
       return data.response.trim();
     } catch (error) {
